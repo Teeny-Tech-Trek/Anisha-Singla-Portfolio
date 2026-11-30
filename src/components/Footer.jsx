@@ -5,13 +5,11 @@ import { facts } from '../data/facts';
 
 const links = [
   { label: 'Home', type: 'section', target: 'home' },
+  { label: 'Work', type: 'section', target: 'selected-work' },
+  { label: 'Approach', type: 'section', target: 'capabilities' },
   { label: 'About', type: 'section', target: 'about' },
-  { label: 'Capabilities', type: 'section', target: 'capabilities' },
-  { label: 'Experience', type: 'section', target: 'experience' },
-  { label: 'Projects', type: 'section', target: 'projects' },
-  { label: 'Education', type: 'section', target: 'education' },
-  { label: 'Skills', type: 'section', target: 'skills' },
-  { label: 'Volunteer', type: 'section', target: 'volunteer' },
+  { label: 'Writing', type: 'section', target: 'writing' },
+  { label: 'Contact', type: 'section', target: 'contact' },
 ];
 
 export default function Footer() {

@@ -75,18 +75,6 @@ function WritingRow({ item }) {
     return (
       <div className="flex flex-col justify-center py-4 h-full" style={{ minHeight: '44px' }}>
         {content}
-        <span
-          className="font-body"
-          style={{
-            fontSize: '11px',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: isDark ? 'rgba(255,255,255,0.55)' : '#9CA3AF',
-            marginTop: '6px',
-          }}
-        >
-          Link coming soon
-        </span>
       </div>
     );
   }
@@ -113,7 +101,7 @@ export default function WritingSpeaking() {
   return (
     <section id="writing" className="py-20 md:py-28 px-6 md:px-14" style={{ background: 'var(--bg-primary)' }}>
       <div className="max-w-4xl mx-auto">
-        <p className="section-label">Writing &amp; Speaking</p>
+        <p className="section-label">08 / Writing &amp; Speaking</p>
         <h2 className="section-title mb-10" style={{ color: isDark ? '#FFFFFF' : '#111827' }}>
           Beyond the Build
         </h2>

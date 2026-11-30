@@ -34,7 +34,7 @@ export default function About() {
       }} />
 
       <div ref={headRef} className="max-w-7xl mx-auto">
-        <p className="section-label fade-up">01 / Who I Am</p>
+        <p className="section-label fade-up">05 / Who I Am</p>
         <h2 className="section-title mb-4 fade-up" style={{ color: isDark ? '#FFFFFF' : '#111827' }}>
           About Me
         </h2>

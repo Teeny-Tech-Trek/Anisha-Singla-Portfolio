@@ -1680,16 +1680,16 @@ export default function Capabilities() {
       style={{ background: 'var(--bg-secondary)' }}
     >
       <div ref={headRef} className="max-w-7xl mx-auto pb-8">
-        <p className="reveal section-label">02 / Capabilities — What I Do</p>
+        <p className="reveal section-label">02 / Approach</p>
         <div className="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <h2 className="section-title" style={{ color: isDark ? '#FFFFFF' : '#111827' }}>
-            What I Do
+            How I work
           </h2>
           <p
             className="font-body text-sm font-medium"
             style={{ color: isDark ? 'rgba(255,255,255,0.65)' : '#4B5563', maxWidth: '420px', lineHeight: 1.7 }}
           >
-            Four core disciplines bridging business stakeholders and technical teams to deliver AI implementations that get adopted.
+            From the first stakeholder interview to the release sign-off, and the training that makes it stick.
           </p>
         </div>
         <div

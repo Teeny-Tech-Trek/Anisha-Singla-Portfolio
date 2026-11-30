@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import AvailabilityBanner from '../components/AvailabilityBanner';
+import SelectedWork from '../components/SelectedWork';
 import Projects from '../components/Projects';
 import About from '../components/About';
 import Services from '../components/Services';
@@ -9,6 +9,7 @@ import Experience from '../components/Experience';
 import Education from '../components/Education';
 import WritingSpeaking from '../components/WritingSpeaking';
 import Volunteer from '../components/Volunteer';
+import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import NotFound from '../components/NotFound';
 import { ROUTES, consumePendingSection, getCurrentPath, navigateToSection, scrollToSection } from './index';
@@ -78,17 +79,18 @@ function HomeRoute() {
       <Navbar />
       <main>
         <Hero />
-        <AvailabilityBanner />
-        <About />
+        <SelectedWork />
         <Services />
         <Experience />
         <Projects />
+        <About />
         <Education />
         <Suspense fallback={<CertificationsFallback />}>
           <Certifications />
         </Suspense>
         <WritingSpeaking />
         <Volunteer />
+        <Contact />
       </main>
       <Footer />
     </div>

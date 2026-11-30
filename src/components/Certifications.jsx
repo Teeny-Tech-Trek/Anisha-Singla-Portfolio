@@ -903,7 +903,7 @@ export default function Certifications() {
         padding: isMobile ? '40px 16px' : windowWidth < 1024 ? '50px 20px' : '60px 24px',
       }}>
         <div style={{ maxWidth: windowWidth >= 1400 ? 1200 : 960, margin: '0 auto' }}>
-          <p className="section-label">06 / Expertise &amp; Recognition</p>
+          <p className="section-label">07 / Expertise &amp; Recognition</p>
           <h2 className="section-title" style={{ marginBottom: isMobile ? 24 : 36 }}>
             Skills, Certifications &amp; Awards
           </h2>

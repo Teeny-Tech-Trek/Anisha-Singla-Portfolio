@@ -3,16 +3,17 @@ import gsap from 'gsap';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { navigateTo, navigateToSection, ROUTES } from '../routes';
 import { useTheme } from '../context/ThemeContext';
+import { facts } from '../data/facts';
 
+// Education, Skills, Certifications and Volunteer keep their sections on the
+// page (under About) but have no navigation entries of their own.
 const links = [
-  { label: 'Home', type: 'section', target: 'home' },
+  { label: 'Work', type: 'section', target: 'selected-work' },
+  { label: 'Approach', type: 'section', target: 'capabilities' },
   { label: 'About', type: 'section', target: 'about' },
-  { label: 'Capabilities', type: 'section', target: 'capabilities' },
-  { label: 'Experience', type: 'section', target: 'experience' },
-  { label: 'Education', type: 'section', target: 'education' },
-  { label: 'Skills', type: 'section', target: 'skills' },
-  { label: 'Volunteer', type: 'section', target: 'volunteer' },
-  { label: 'Projects', type: 'section', target: 'projects' },
+  { label: 'Writing', type: 'section', target: 'writing' },
+  { label: 'Contact', type: 'section', target: 'contact' },
+  { label: 'Resume', type: 'file', target: facts.resumeFile },
 ];
 
 export default function Navbar() {
@@ -50,7 +51,19 @@ export default function Navbar() {
     navigateToSection(link.target);
   };
 
-  const hrefFor = (link) => (link.type === 'route' ? link.target : `/#${link.target}`);
+  const hrefFor = (link) => (link.type === 'section' ? `/#${link.target}` : link.target);
+
+  // The Resume button is a plain link that opens the PDF in a new tab; every
+  // other entry scrolls or navigates inside the app.
+  const onLinkClick = (e, link) => {
+    if (link.type === 'file') {
+      setOpen(false);
+      return;
+    }
+    e.preventDefault();
+    go(link);
+  };
+  const linkProps = (link) => (link.type === 'file' ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
   // Text colours - Pure white on Hero (unscrolled) or in dark mode for maximum contrast against hero & dark sections
   const isLightScrolled = !isDark && scrolled;
@@ -111,16 +124,14 @@ export default function Navbar() {
           </span>
 
           {/* Desktop links */}
-          <ul className="hidden xl:flex items-center gap-6">
+          <ul className="hidden lg:flex items-center gap-6">
             {links.map((link) =>
-              link.label === 'Projects' ? (
+              link.type === 'file' ? (
                 <li key={link.label}>
                   <a
                     href={hrefFor(link)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(link);
-                    }}
+                    onClick={(e) => onLinkClick(e, link)}
+                    {...linkProps(link)}
                     className="font-body text-xs font-semibold rounded-lg tracking-widest uppercase px-4 py-2 transition-all duration-200 border"
                     style={{
                       borderColor: projectsBorder,
@@ -139,17 +150,15 @@ export default function Navbar() {
                       e.currentTarget.style.borderColor = projectsBorder;
                     }}
                   >
-                    Projects
+                    {link.label}
                   </a>
                 </li>
               ) : (
                 <li key={link.label}>
                   <a
                     href={hrefFor(link)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(link);
-                    }}
+                    onClick={(e) => onLinkClick(e, link)}
+                    {...linkProps(link)}
                     className="group relative inline-flex min-h-[40px] items-center font-body text-xs font-semibold tracking-widest uppercase transition-colors"
                     style={{
                       color: linkColor,
@@ -196,7 +205,7 @@ export default function Navbar() {
           </ul>
 
           {/* Mobile controls */}
-          <div className="flex items-center gap-3 xl:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
             <button
               onClick={toggle}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -226,7 +235,7 @@ export default function Navbar() {
         {/* Mobile menu dropdown */}
         {open && (
           <div
-            className="flex w-full max-w-full flex-col gap-4 overflow-x-hidden border-t px-6 py-6 xl:hidden"
+            className="flex w-full max-w-full flex-col gap-4 overflow-x-hidden border-t px-6 py-6 lg:hidden"
             style={{
               background: isDark ? 'rgba(7, 36, 80, 0.98)' : 'rgba(250, 248, 245, 0.98)',
               borderColor: isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0,0,0,0.08)',
@@ -234,14 +243,12 @@ export default function Navbar() {
             }}
           >
             {links.map((link) =>
-              link.label === 'Projects' ? (
+              link.type === 'file' ? (
                 <a
                   key={link.label}
                   href={hrefFor(link)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    go(link);
-                  }}
+                  onClick={(e) => onLinkClick(e, link)}
+                  {...linkProps(link)}
                   className="font-body text-sm font-semibold tracking-widest uppercase text-center rounded-lg border py-2.5 px-4 mt-1 transition-all duration-200"
                   style={{
                     borderColor: isDark ? 'rgba(255, 255, 255, 0.45)' : '#2563EB',
@@ -249,16 +256,14 @@ export default function Navbar() {
                     background: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(37, 99, 235, 0.08)',
                   }}
                 >
-                  Projects
+                  {link.label}
                 </a>
               ) : (
                 <a
                   key={link.label}
                   href={hrefFor(link)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    go(link);
-                  }}
+                  onClick={(e) => onLinkClick(e, link)}
+                  {...linkProps(link)}
                   className="font-body text-sm font-semibold tracking-widest uppercase text-left transition-colors py-1"
                   style={{ color: isDark ? '#FFFFFF' : '#1f2937' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = isDark ? 'rgba(255, 255, 255, 0.8)' : '#2563EB')}

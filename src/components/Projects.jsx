@@ -352,10 +352,10 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Heading */}
         <div ref={headingRef} className="mb-14">
-          <p className="reveal section-label">04 / Selected Work</p>
+          <p className="reveal section-label">04 / More Work</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2 className="reveal section-title" style={{ color: isDark ? '#FFFFFF' : '#111827' }}>
-              Selected Work
+              More Work
             </h2>
             <p
               className="reveal font-body text-sm max-w-xs"
