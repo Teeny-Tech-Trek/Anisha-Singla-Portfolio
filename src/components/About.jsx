@@ -1,16 +1,19 @@
 import { useFadeUp, useStaggerLeft, useStaggerRight } from '../hooks/useGsap';
-import { socials } from '../data/socials';
+import { facts } from '../data/facts';
 import { navigateTo, ROUTES } from '../routes';
 import { useTheme } from '../context/ThemeContext';
 
-const linkedInHref = socials.find((s) => s.label === 'LinkedIn')?.href || 'https://linkedin.com/in/singlaanisha';
+const linkedInHref = facts.linkedin;
 
-const stats = [
-  { value: '10', label: 'Clients', sub: 'Across six industries' },
-  { value: '15', label: 'Engagements', sub: 'Assistants, automations & agents' },
-  { value: '6', label: 'Industries', sub: 'Retail, manufacturing, real estate & more' },
-  { value: '2 Yrs', label: 'AI Consultancy', sub: 'Team of up to 5 engineers' },
-];
+// Numbers and labels come from facts.js; only the supporting line lives here.
+const STAT_SUBS = {
+  Clients: 'Across six industries',
+  Engagements: 'Assistants, automations & agents',
+  Industries: 'Retail, manufacturing, real estate & more',
+  'Years in applied AI': 'Team of up to 5 engineers',
+};
+
+const stats = facts.stats.map((s) => ({ value: String(s.value), label: s.label, sub: STAT_SUBS[s.label] }));
 
 export default function About() {
   const { isDark } = useTheme();
@@ -47,7 +50,7 @@ export default function About() {
               I turn ambiguous business problems into AI implementations that teams actually adopt: the discovery, the requirements and acceptance criteria, the coordination of engineers and vendors, and the acceptance review at the end.
             </p>
             <p className="stagger font-body text-base leading-relaxed mb-5" style={{ color: isDark ? 'rgba(255,255,255,0.72)' : '#374151', fontWeight: 300 }}>
-              A computer engineering degree in India, then two graduate certificates in Toronto at George Brown College, Applied AI Solutions Development and Project Management, both on the Dean's Honour List. My first implementation work was inside a precision spare-parts exporter: I recommended and rolled out an inventory and production-tracking system, cleaned the master data, wrote the SOPs and trained the staff. Later, as Project Manager there, I designed five process automations and set up the export documentation process so others could run it.
+              A computer engineering degree in India, then two graduate certificates in Toronto at {facts.georgeBrown}, Applied AI Solutions Development and Project Management, both on the Dean's Honour List. My first implementation work was inside a precision spare-parts exporter: I recommended and rolled out an inventory and production-tracking system, cleaned the master data, wrote the SOPs and trained the staff. Later, as Project Manager there, I designed five process automations and set up the export documentation process so others could run it.
             </p>
             <p className="stagger font-body text-base leading-relaxed mb-5" style={{ color: isDark ? 'rgba(255,255,255,0.72)' : '#374151', fontWeight: 300 }}>
               In September 2024 I founded <strong className="font-semibold" style={{ color: accent }}>Teeny Tech Trek</strong>, a boutique AI consultancy. Over two years we delivered 15 engagements for 10 clients across six industries: retrieval-augmented assistants, workflow automation, AI agents, generative media and custom applications. I run the client side and the delivery side: discovery, proposals and pricing, specifications and acceptance criteria, priorities, budgets and release sign-off. A team of up to five engineers builds. I specify, review and accept; I do not write the production code, and I am clear about that line because it is what makes me useful between the business and the engineering team. Several engagements, including the longest, are under NDA; I describe them in conversation, not here.

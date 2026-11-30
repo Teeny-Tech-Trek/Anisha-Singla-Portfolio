@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { scrollToSection } from '../routes';
 import SocialBar from './SocialBar';
+import { facts } from '../data/facts';
 
 // ── Tweak knobs ──────────────────────────────────────────────────
 const FLIP_VIDEO = false; // video has character left, desk centre; text goes in the empty wall on the right
@@ -91,12 +92,7 @@ function useCountUp(target, enabled, duration = 1400, delay = 0) {
   return value;
 }
 
-const HERO_STATS = [
-  { value: '10', label: 'Clients' },
-  { value: '15', label: 'Engagements' },
-  { value: '6', label: 'Industries' },
-  { value: '2 years', label: 'AI consultancy' },
-];
+const HERO_STATS = facts.stats.map((s) => ({ value: String(s.value), label: s.label }));
 
 const HERO_CUES = [1.0, 1.55, 2.35, 3.4, 4.8];
 
@@ -130,9 +126,8 @@ function StatItem({ stat, enabled, index, baseDelay = 0 }) {
 
 export default function Hero() {
   const LINE1 = 'Hey, there';
-  const NAME1 = 'Anisha';
-  const NAME2 = 'Singla';
-  const LINE3 = 'AI Business Analyst · GenAI adoption,\nrequirements and delivery';
+  const [NAME1, NAME2] = facts.name.split(' ');
+  const LINE3 = `${facts.headline} · Toronto`;
   const LINE4A = 'I turn ambiguous business problems into AI implementations that teams adopt.';
   const LINE4B = 'Two years running an AI consultancy with a team of up to five engineers; now in Toronto.';
   const LINE4 = `${LINE4A} ${LINE4B}`;
@@ -813,10 +808,10 @@ export default function Hero() {
               {/* Work Authorization & Target Roles */}
               <div className={`reveal${showBtns ? ' on' : ''}`} style={{ '--d': '40ms' }}>
                 <p className="hero-auth-note">
-                  Based in Toronto. Valid PGWP with full work authorization for any Canadian employer; no sponsorship required.
+                  {facts.workAuth}
                 </p>
                 <p className="hero-roles-note">
-                  Open to AI Business Analyst, AI Implementation and AI Enablement roles.
+                  {facts.availability}
                 </p>
               </div>
 
@@ -835,7 +830,7 @@ export default function Hero() {
 
                 <a
                   className="hero-button ghost"
-                  href="https://arbgtqtruugewk5g.public.blob.vercel-storage.com/Anisha_Singla_Resume.pdf"
+                  href={facts.resumeFile}
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Open resume PDF"

@@ -5,6 +5,8 @@
  * Strictly no NDA engagements.
  */
 
+import { facts } from './facts.js';
+
 export const projects = [
   {
     id: 1,
@@ -57,7 +59,7 @@ export const projects = [
     year: '2025 – 2026',
     role: 'Product Owner (NeoScript, NexEstate, NetTwin)',
     description:
-      'Defined product lines, target personas, tier/credit/BYOK pricing models, and shared agentic workflows across three working AI demonstration products.',
+      'Defined product lines, target personas, tier/credit/BYOK pricing models, and shared agentic workflows. ' + facts.products + '.',
     context:
       'Utilizing engineering bench capacity between client engagements to build proof-of-concept AI productivity products.',
     whatIDid:
@@ -188,13 +190,13 @@ export const projects = [
   {
     id: 9,
     title: 'Transfer-Learning Image Classifier (Coursework)',
-    category: 'George Brown College Coursework',
+    category: facts.georgeBrownShort + ' Coursework',
     year: '2023',
     role: 'Team Coursework — Data, Evaluation & Write-Up',
     description:
-      'Graduate coursework at George Brown College handling dataset preparation, performance evaluation methodology, error analysis, and technical report write-up.',
+      'Graduate coursework at ' + facts.georgeBrown + ' handling dataset preparation, performance evaluation methodology, error analysis, and technical report write-up.',
     context:
-      'Graduate coursework at George Brown College exploring transfer learning and compute efficiency on image classification benchmarks.',
+      'Graduate coursework at ' + facts.georgeBrownShort + ' exploring transfer learning and compute efficiency on image classification benchmarks.',
     whatIDid:
       'Responsible for dataset preparation, performance evaluation methodology, error analysis, and final technical report write-up.',
     whatTeamBuilt:
@@ -203,7 +205,7 @@ export const projects = [
       'Successfully completed as academic coursework demonstrating transfer-learning trade-offs and validation practices.',
     differently:
       'Benchmark smaller lightweight architectures (e.g. MobileNet) alongside Xception to analyze inference latency vs. accuracy.',
-    tags: ['Coursework', 'Data Preparation', 'Model Evaluation', 'George Brown College'],
+    tags: ['Coursework', 'Data Preparation', 'Model Evaluation', facts.georgeBrownShort],
     featured: false,
     links: {
       caseStudy: '/case-studies/transfer-learning-image-classification',
@@ -213,13 +215,13 @@ export const projects = [
   {
     id: 10,
     title: 'Jigsaw Toxic-Comment Classifier (Coursework)',
-    category: 'George Brown College Coursework',
+    category: facts.georgeBrownShort + ' Coursework',
     year: '2023',
     role: 'Team Coursework — Data Preparation & Baseline Model',
     description:
-      'Graduate coursework at George Brown College managing data cleaning, tokenization, TF-IDF pipelines, and baseline classification models across 159K discussion comments.',
+      'Graduate coursework at ' + facts.georgeBrownShort + ' managing data cleaning, tokenization, TF-IDF pipelines, and baseline classification models across 159K discussion comments.',
     context:
-      'Graduate coursework at George Brown College exploring multi-label text moderation and evaluation metrics.',
+      'Graduate coursework at ' + facts.georgeBrownShort + ' exploring multi-label text moderation and evaluation metrics.',
     whatIDid:
       'Handled data cleaning, tokenization, TF-IDF feature pipelines, and built the baseline classification models.',
     whatTeamBuilt:
@@ -228,7 +230,7 @@ export const projects = [
       'Demonstrated data preprocessing discipline, class imbalance mitigation, and baseline model benchmarking.',
     differently:
       'Explore synthetic data augmentation for rare toxic label categories early in the pipeline.',
-    tags: ['Coursework', 'NLP & Preprocessing', 'Baseline Modeling', 'George Brown College'],
+    tags: ['Coursework', 'NLP & Preprocessing', 'Baseline Modeling', facts.georgeBrownShort],
     featured: false,
     gradient: 'radial-gradient(ellipse at bottom right, rgba(100,180,255,0.10) 0%, transparent 65%)',
   },

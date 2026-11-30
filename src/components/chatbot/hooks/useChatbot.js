@@ -8,6 +8,10 @@ import {
   logError,
   logInfo,
 } from "../api/chatbotApi";
+import { facts, getRole, getStat } from "../../../data/facts";
+
+const CURRENT_ROLE = getRole("APT Growth Digital Inc.");
+const LINKEDIN_DISPLAY = facts.linkedin.replace(/^https?:\/\/(www\.)?/, "");
 
 const VISITOR_EMAIL = "anonymous@visitor.internal";
 
@@ -30,11 +34,11 @@ const PRESET_INSTANT_RESPONSES = {
 
   "Tech stack": `- **Analysis & Delivery**: Requirements elicitation, user stories, acceptance criteria with failure cases, process mapping, SOP authoring, Jira, ClickUp.\n\n- **AI Solution Design**: Use-case discovery & prioritisation, RAG & agent workflows, human-in-the-loop design, model selection across Anthropic, OpenAI, Gemini, and Azure OpenAI.\n\n- **Tools & Enablement**: n8n workflow design & review, data modelling for PostgreSQL & MongoDB, Microsoft Excel.\n\n[View Skills](#skills)`,
 
-  "Experience": `AI Business Analyst with 15 engagements for 10 clients across six industries at Teeny Tech Trek. Currently an AI-Powered Digital Marketing Consultant at APT Growth Digital in Toronto, and previously Project Manager at Appu International leading process automations and export operations. [Read More](#experience)`,
+  "Experience": `${facts.headline} with ${getStat("Engagements").value} engagements for ${getStat("Clients").value} clients across six industries at Teeny Tech Trek. Currently an ${CURRENT_ROLE.title} at ${CURRENT_ROLE.org} in Toronto, and previously Project Manager at Appu International leading process automations and export operations. [Read More](#experience)`,
 
-  "Download Resume": `Anisha's resume is available upon request. Feel free to request it via email at anishasingla23@gmail.com!`,
+  "Download Resume": `Anisha's resume is available upon request. Feel free to request it via email at ${facts.email}!`,
 
-  "Contact": `You can reach me directly via email at anishasingla23@gmail.com or connect with me on LinkedIn at linkedin.com/in/singlaanisha. Open to AI Business Analyst, AI Implementation, and AI Enablement roles!`,
+  "Contact": `You can reach me directly via email at ${facts.email} or connect with me on LinkedIn at ${LINKEDIN_DISPLAY}. ${facts.availability}.`,
 
   "🎬 Know Me in 64s": {
     type: "video",

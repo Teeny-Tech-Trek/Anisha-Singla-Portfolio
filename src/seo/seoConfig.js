@@ -5,40 +5,41 @@
 // only needed by the case-study detail page, which is already React.lazy
 // loaded (see src/seo/caseStudySeo.js). Pulling it in here would add it to
 // every route's initial bundle, including the home page.
-import { SITE_URL, buildMeta, personJsonLd, breadcrumbJsonLd, organizationJsonLd, websiteJsonLd } from './seoBase.js';
+import { PERSON_NAME, HEADLINE, HOME_TITLE, HOME_DESCRIPTION, buildMeta, personJsonLd, breadcrumbJsonLd, organizationJsonLd, websiteJsonLd } from './seoBase.js';
+import { facts, getStat } from '../data/facts.js';
 
 const HOME = buildMeta({
   path: '/',
-  title: 'Anisha Singla | AI Business Analyst — GenAI Adoption & Delivery',
-  description: 'AI Business Analyst in Toronto specializing in GenAI adoption, requirements analysis, and delivery coordination. 15 engagements, 10 clients across six industries.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   jsonLd: [personJsonLd(), organizationJsonLd(), websiteJsonLd()],
 });
 
 const ABOUT = buildMeta({
   path: '/about',
-  title: 'About Anisha Singla | AI Business Analyst',
-  description: 'AI Business Analyst based in Toronto. 15 engagements across six industries, George Brown College Dean\'s Honour List, Rotman School of Management.',
+  title: `About ${PERSON_NAME} | ${HEADLINE}`,
+  description: `${HEADLINE} based in Toronto. ${getStat('Engagements').value} engagements across six industries, ${facts.georgeBrownShort} Dean's Honour List, Rotman School of Management.`,
   jsonLd: [personJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])],
 });
 
 
 const PROJECTS = buildMeta({
   path: '/projects',
-  title: 'Selected Work & Projects | Anisha Singla — AI Business Analyst',
+  title: `Selected Work & Projects | ${PERSON_NAME} | ${HEADLINE}`,
   description: 'Public-safe case studies in AI requirements, method definitions, process automations, and systems rollouts.',
   jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])],
 });
 
 const CASE_STUDIES = buildMeta({
   path: '/case-studies',
-  title: 'Case Studies | Anisha Singla — AI Business Analyst',
+  title: `Case Studies | ${PERSON_NAME} | ${HEADLINE}`,
   description: 'Detailed case studies on AI business analysis, requirements definition, human-in-the-loop design, and workflow adoption.',
   jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Case Studies', path: '/case-studies' }])],
 });
 
 const NOT_FOUND = buildMeta({
   path: '/404',
-  title: '404 - Page Not Found | Anisha Singla',
+  title: `404 - Page Not Found | ${PERSON_NAME}`,
   description: 'The page you are looking for does not exist or has been relocated.',
   jsonLd: [],
   // 404s shouldn't be indexed -- there's nothing here for Google to rank.

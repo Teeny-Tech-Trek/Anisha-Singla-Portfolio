@@ -1,4 +1,5 @@
 import KeywordChips from './KeywordChips';
+import { facts } from '../data/facts';
 import { useTheme } from '../context/ThemeContext';
 
 const MONO = "'JetBrains Mono','SF Mono',monospace";
@@ -12,8 +13,8 @@ const groups = [
   {
     category: 'LEADERSHIP',
     items: [
-      { role:'President, AI Club', org:'George Brown College', date:'Oct 2023 – Apr 2024', location:'Toronto, Canada' },
-      { role:'VP, AI Club',        org:'George Brown College', date:'Nov 2022 – Oct 2023', location:'Toronto, Canada' },
+      { role:'President, AI Club', org:facts.georgeBrownShort, date:'Oct 2023 – Apr 2024', location:'Toronto, Canada' },
+      { role:'VP, AI Club',        org:facts.georgeBrownShort, date:'Nov 2022 – Oct 2023', location:'Toronto, Canada' },
       { role:'Event Manager',      org:'CGC Jhanjeri',         date:'Aug 2018 – Apr 2020', location:'Mohali, India' },
     ],
   },

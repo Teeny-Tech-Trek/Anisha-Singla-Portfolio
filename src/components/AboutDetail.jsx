@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { navigateTo, ROUTES } from '../routes';
-import { socials } from '../data/socials';
+import { facts, getRole } from '../data/facts';
 import { useSeo } from '../hooks/useSeo';
 import { SEO } from '../seo/seoConfig';
 
@@ -9,7 +9,8 @@ const GOLD = '#FFFFFF';
 const GOLD_SOFT = 'rgba(255,255,255,0.35)';
 const TITLE_FONT = "'Bebas Neue', sans-serif";
 
-const linkedInHref = socials.find(s => s.label === 'LinkedIn')?.href || 'https://www.linkedin.com/in/singlaanisha';
+const linkedInHref = facts.linkedin;
+const TTT = getRole('Teeny Tech Trek');
 
 /* ---------- Small shared pieces ---------- */
 
@@ -103,10 +104,10 @@ const workItems = [
 const timeline = [
   { era: '2017 – 2021 · Engineering Foundation', text: 'Graduated with a Bachelor of Technology in Computer Engineering from CGC Jhanjeri, developing an understanding of technical architectures and systems logic.' },
   { era: '2021 – 2022 · IT Implementation & Coordination', text: 'At Appu International, evaluated options and recommended an inventory and production-tracking system; cleaned master data, reconciled physical stock counts, authored SOPs, and trained staff.' },
-  { era: '2022 – 2024 · Toronto Postgraduate Studies', text: 'Completed two graduate certificates at George Brown College: Applied AI Solutions Development and Project Management, earning Dean’s Honour List standing across all four terms.' },
+  { era: '2022 – 2024 · Toronto Postgraduate Studies', text: 'Completed two graduate certificates at ' + facts.georgeBrownShort + ': Applied AI Solutions Development and Project Management, earning Dean’s Honour List standing across all four terms.' },
   { era: '2023 · startGBC & AI Leadership', text: 'Served as Support Advisor at startGBC, authoring the Entrepreneurship Club’s constitution and operating plan. Served as Vice President and later President of George Brown’s AI Club.' },
   { era: '2024 – 2026 · Project Manager, Appu International', text: 'Managed domestic and international client handling, RFQ costings, and export operations. Designed five process automations across quotation, order tracking, and production reporting.' },
-  { era: 'Sep 2024 – Present · Founder & AI Strategist, Teeny Tech Trek', text: 'Founded a boutique AI consultancy delivering 15 engagements for 10 clients across six industries (retrieval-augmented assistants, workflow automation, and custom AI applications) with a team of up to five engineers. The firm runs day-to-day under its team lead; I own clients, priorities, and budget.' },
+  { era: `${TTT.dates} · ${TTT.title}, ${TTT.org}`, text: 'Founded a boutique AI consultancy delivering 15 engagements for 10 clients across six industries (retrieval-augmented assistants, workflow automation, and custom AI applications) with a team of up to five engineers. The firm runs day-to-day under its team lead; I own clients, priorities, and budget.' },
   { era: 'Sep 2026 – Present · Toronto & Rotman', text: 'Joined APT Growth Digital in Toronto as an AI-Powered Digital Marketing Consultant (AEO/GEO optimization), while completing Generative and Agentic AI for Business at the Rotman School of Management, University of Toronto.' },
 ];
 
@@ -235,7 +236,7 @@ export default function AboutDetail() {
                 I turn ambiguous business problems into AI implementations that teams actually adopt: the discovery, the requirements and acceptance criteria, the coordination of engineers and vendors, and the acceptance review at the end.
               </p>
               <p className="font-body text-sm md:text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)', fontWeight: 300 }}>
-                I hold postgraduate credentials in Applied AI Solutions Development and Project Management from George Brown College in Toronto (both Dean’s Honour List), and a B.Tech in Computer Engineering. As founder of Teeny Tech Trek, I ran client discovery, scoping, proposals, budgets, and acceptance for 15 engagements across six industries, working with a team of up to five engineers building the solutions.
+                I hold postgraduate credentials in Applied AI Solutions Development and Project Management from {facts.georgeBrown} in Toronto (both Dean’s Honour List), and a B.Tech in Computer Engineering. As founder of Teeny Tech Trek, I ran client discovery, scoping, proposals, budgets, and acceptance for 15 engagements across six industries, working with a team of up to five engineers building the solutions.
               </p>
               <p className="font-body text-sm md:text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)', fontWeight: 300 }}>
                 My professional strength is combining business analysis discipline with practical AI understanding — defining measurable business value, scoping concrete input and output criteria, coordinating technical teams, and ensuring non-technical stakeholders adopt the resulting workflows.
@@ -243,22 +244,12 @@ export default function AboutDetail() {
 
               {/* Quick stat strip */}
               <div className="flex flex-wrap gap-8 mt-4 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                <div>
-                  <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>10</p>
-                  <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">Clients Delivered</p>
-                </div>
-                <div>
-                  <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>15</p>
-                  <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">Engagements</p>
-                </div>
-                <div>
-                  <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>6</p>
-                  <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">Industries</p>
-                </div>
-                <div>
-                  <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>2 YRS</p>
-                  <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">AI Consultancy</p>
-                </div>
+                {facts.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>{stat.value}</p>
+                    <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">{stat.label}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -274,10 +265,10 @@ export default function AboutDetail() {
             <div className="p-7 md:border-r" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
               <h3 className="font-body text-xs tracking-[.2em] uppercase font-semibold text-white/90 mb-4">Background &amp; Experience</h3>
               <ul className="list-none p-0 m-0 flex flex-col gap-3 text-[.8rem] text-white/60 leading-snug">
-                <li className="flex gap-2.5"><GoldCheck /><span><strong className="text-white/85 font-medium">Founder &amp; AI Strategist, Teeny Tech Trek</strong> &mdash; 15 engagements, 10 clients across six industries (team of up to 5 engineers)</span></li>
+                <li className="flex gap-2.5"><GoldCheck /><span><strong className="text-white/85 font-medium">{TTT.title}, {TTT.org}</strong> &mdash; 15 engagements, 10 clients across six industries (team of up to 5 engineers)</span></li>
                 <li className="flex gap-2.5"><GoldCheck /><span><strong className="text-white/85 font-medium">Project Manager, Appu International</strong> &mdash; 5 process automations, export documentation process &amp; logistics</span></li>
                 <li className="flex gap-2.5"><GoldCheck /><span><strong className="text-white/85 font-medium">AI-Powered Consultant, APT Growth Digital</strong> &mdash; AEO/GEO answer-engine visibility &amp; audits in Toronto</span></li>
-                <li className="flex gap-2.5"><GoldCheck /><span>Postgraduate credentials in Applied AI Solutions &amp; Project Management (George Brown College, Dean's Honour List, all 4 terms)</span></li>
+                <li className="flex gap-2.5"><GoldCheck /><span>Postgraduate credentials in Applied AI Solutions &amp; Project Management ({facts.georgeBrownShort}, Dean's Honour List, all 4 terms)</span></li>
                 <li className="flex gap-2.5"><GoldCheck /><span>Rotman School of Management &mdash; Generative and Agentic AI for Business (in progress)</span></li>
                 <li className="flex gap-2.5"><GoldCheck /><span>Authorized to work in Canada &mdash; valid PGWP, no sponsorship required</span></li>
               </ul>
@@ -372,7 +363,7 @@ export default function AboutDetail() {
             {/* CTA bar */}
             <div className="flex flex-wrap items-center gap-3 mt-4 pt-6 border-t border-white/5">
               <a
-                href="https://arbgtqtruugewk5g.public.blob.vercel-storage.com/Anisha_Singla_Resume.pdf"
+                href={facts.resumeFile}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-gold"

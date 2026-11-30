@@ -1,3 +1,5 @@
+import { facts } from './facts.js';
+
 // 5 AI case studies. All content (descriptions, tags, detail sections) is extracted from
 // the source PDFs in public/case-studies/. `year` is intentionally blank — none of the
 // source documents carry a date. Categories drive both the filter tabs and the
@@ -618,7 +620,7 @@ export const caseStudies = [
           ],
         },
       ],
-      contextNote: 'Context: Deep Learning 2, George Brown College. Built with tensorflow / keras, tensorflow_datasets, and tf.keras.applications.Xception, trained on Google Colab. Paired course project.',
+      contextNote: 'Context: Deep Learning 2, ' + facts.georgeBrown + '. Built with tensorflow / keras, tensorflow_datasets, and tf.keras.applications.Xception, trained on Google Colab. Paired course project.',
     },
   },
   {
@@ -753,7 +755,7 @@ export const caseStudies = [
           ],
         },
       ],
-      contextNote: 'Context: AASD-4011 — Advanced Mathematics for Deep Learning, George Brown College (Winter 2023). Reference implementation based on Aurélien Géron, Hands-On Machine Learning (3rd ed.). Built as a paired course project.',
+      contextNote: 'Context: AASD-4011 — Advanced Mathematics for Deep Learning, ' + facts.georgeBrown + ' (Winter 2023). Reference implementation based on Aurélien Géron, Hands-On Machine Learning (3rd ed.). Built as a paired course project.',
     },
   },
   {

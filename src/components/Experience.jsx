@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTheme } from '../context/ThemeContext';
+import { getRole } from '../data/facts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,11 +25,15 @@ const BLUE_LITE = '#3B82F6';
 const LINE = 'rgba(255,255,255,0.07)';
 const NODE_BORDER = 'rgba(255,255,255,0.45)';
 
+// Title, organisation and dates come from facts.js so they match everywhere.
+const fromFacts = (org, title) => {
+  const r = getRole(org, title);
+  return { role: r.title, company: r.org, period: r.dates };
+};
+
 const experiences = [
   {
-    role: 'AI-Powered Digital Marketing Consultant',
-    company: 'APT Growth Digital Inc.',
-    period: 'Sep 2026 — Present',
+    ...fromFacts('APT Growth Digital Inc.'),
     location: 'Toronto, ON',
     badge: 'Current',
     tags: ['AEO / GEO', 'Answer Engine Optimization', 'AI Strategy', 'Market Research'],
@@ -39,9 +44,7 @@ const experiences = [
     ],
   },
   {
-    role: 'Founder & AI Strategist',
-    company: 'Teeny Tech Trek',
-    period: 'Sep 2024 — Present',
+    ...fromFacts('Teeny Tech Trek'),
     location: 'Mohali, India (Remote)',
     badge: 'Founder',
     tags: ['Business Analysis', 'Requirements Analysis', 'Generative AI', 'Stakeholder Management', 'Agile Delivery'],
@@ -56,9 +59,7 @@ const experiences = [
     ],
   },
   {
-    role: 'Project Manager',
-    company: 'Appu International',
-    period: 'Jun 2024 — Aug 2026',
+    ...fromFacts('Appu International', 'Project Manager'),
     location: 'Ludhiana, India (Hybrid)',
     tags: ['Project Management', 'Process Improvement', 'Business Automation', 'Vendor Management', 'Export Operations'],
     bullets: [
@@ -71,9 +72,7 @@ const experiences = [
     ],
   },
   {
-    role: 'Support Advisor',
-    company: 'startGBC, George Brown College',
-    period: 'Sep 2023 — Dec 2023',
+    ...fromFacts('startGBC, George Brown College'),
     location: 'Toronto, ON',
     tags: ['Program Design', 'Advising', 'Governance', 'Community Building'],
     bullets: [
@@ -83,9 +82,7 @@ const experiences = [
     ],
   },
   {
-    role: 'IT Implementation & Coordination Specialist',
-    company: 'Appu International',
-    period: 'Sep 2021 — Jul 2022',
+    ...fromFacts('Appu International', 'IT Implementation and Coordination Specialist'),
     location: 'Ludhiana, India',
     tags: ['IT Implementation', 'Change Management', 'Master Data', 'SOP Authoring', 'Systems Rollout'],
     bullets: [

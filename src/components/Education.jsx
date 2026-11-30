@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SECTION_SCROLL_EVENT } from '../routes';
 import { useTheme } from '../context/ThemeContext';
+import { facts } from '../data/facts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,7 +25,7 @@ const education = [
   {
     degree: 'Graduate Certificate',
     field: 'Applied AI Solutions Development',
-    institution: 'George Brown College',
+    institution: facts.georgeBrownShort,
     location: 'Toronto, Canada',
     year: '2022 – 2023',
     honours: "Dean's Honour List",
@@ -33,7 +34,7 @@ const education = [
   {
     degree: 'Graduate Certificate',
     field: 'Project Management',
-    institution: 'George Brown College',
+    institution: facts.georgeBrownShort,
     location: 'Toronto, Canada',
     year: '2023 – 2024',
     honours: "Dean's Honour List",

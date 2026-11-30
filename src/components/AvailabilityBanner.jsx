@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { facts } from '../data/facts';
 
 export default function AvailabilityBanner() {
   const rootRef = useRef(null);
@@ -46,9 +47,9 @@ export default function AvailabilityBanner() {
             letterSpacing: '0.01em',
           }}
         >
-          Based in Toronto. Valid PGWP with full work authorization for any Canadian employer; no sponsorship required. Open to AI Business Analyst, AI Implementation and AI Enablement roles{' '}
+          {facts.availability} · {facts.workAuth} ·{' '}
           <a
-            href="mailto:anishasingla23@gmail.com"
+            href={`mailto:${facts.email}`}
             style={{
               color: isDark ? '#FFFFFF' : '#60A5FA',
               fontWeight: 700,
@@ -56,7 +57,7 @@ export default function AvailabilityBanner() {
               textUnderlineOffset: '2px',
             }}
           >
-            anishasingla23@gmail.com
+            {facts.email}
           </a>
         </p>
       </div>

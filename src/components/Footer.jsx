@@ -1,6 +1,7 @@
 import { navigateTo, navigateToSection } from '../routes';
 import SocialBar from './SocialBar';
 import { useTheme } from '../context/ThemeContext';
+import { facts } from '../data/facts';
 
 const links = [
   { label: 'Home', type: 'section', target: 'home' },
@@ -76,7 +77,7 @@ export default function Footer() {
           className="font-body text-xs text-center"
           style={{ color: isDark ? 'rgba(255,255,255,0.6)' : '#6B7280', letterSpacing: '.1em' }}
         >
-          © 2026 Anisha Singla. All rights reserved.
+          © 2026 {facts.name}. All rights reserved.
         </p>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useChatbotContext } from "../ChatbotProvider";
 import { navigateTo, navigateToSection, ROUTES } from "../../../routes";
+import { facts } from "../../../data/facts";
 
 // Each chip label maps to the actual question sent to the chatbot.
 // This way clicking "AI projects" sends a proper, specific question that
@@ -133,7 +134,7 @@ function renderFormattedContent(text, actionSection, onExit) {
             e.preventDefault();
             if (url === "#download_resume") {
               window.open(
-                "https://arbgtqtruugewk5g.public.blob.vercel-storage.com/Anisha_Singla_Resume.pdf",
+                facts.resumeFile,
                 "_blank",
                 "noopener,noreferrer"
               );
@@ -406,7 +407,7 @@ export default function ChatShell({ onExit, mobile = false }) {
 
   const handleDownloadResume = () => {
     window.open(
-      "https://arbgtqtruugewk5g.public.blob.vercel-storage.com/Anisha_Singla_Resume.pdf",
+      facts.resumeFile,
       "_blank",
       "noopener,noreferrer"
     );

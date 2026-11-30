@@ -1,9 +1,15 @@
-// Shared SEO helpers with no data-file imports, so both seoConfig.js (eager,
-// every route) and caseStudySeo.js (lazy, case-study route only) can build
-// on the same primitives without either pulling in the other's data.
+// Shared SEO helpers. The only data import is the tiny facts file, so both
+// seoConfig.js (eager, every route) and caseStudySeo.js (lazy, case-study route
+// only) can build on the same primitives without either pulling in the other's
+// (large) data.
+import { facts, getStat } from '../data/facts.js';
+
 export const SITE_URL = 'https://www.anishasingla.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
-export const PERSON_NAME = 'Anisha Singla';
+export const PERSON_NAME = facts.name;
+export const HEADLINE = facts.headline;
+export const HOME_TITLE = `${facts.name} | ${facts.headline}, Toronto`;
+export const HOME_DESCRIPTION = `${facts.headline} in Toronto. Requirements, RAG and agent workflow design, and delivery for ${getStat('Clients').value} clients across six industries.`;
 
 export function personJsonLd() {
   return {
@@ -12,12 +18,12 @@ export function personJsonLd() {
     name: PERSON_NAME,
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/anisha-singla.jpg`,
-    jobTitle: 'AI Business Analyst · GenAI Adoption, Requirements and Delivery',
-    description: 'AI Business Analyst in Toronto specializing in GenAI adoption, requirements analysis, and delivery coordination. 15 engagements, 10 clients across six industries.',
-    email: 'mailto:anishasingla23@gmail.com',
+    jobTitle: HEADLINE,
+    description: HOME_DESCRIPTION,
+    email: `mailto:${facts.email}`,
     worksFor: { '@type': 'Organization', name: 'APT Growth Digital Inc.', url: 'https://www.anishasingla.com/' },
     alumniOf: [
-      { '@type': 'CollegeOrUniversity', name: 'George Brown College', url: 'https://www.georgebrown.ca' },
+      { '@type': 'CollegeOrUniversity', name: facts.georgeBrownShort, url: 'https://www.georgebrown.ca' },
       { '@type': 'CollegeOrUniversity', name: 'Rotman School of Management, University of Toronto', url: 'https://www.rotman.utoronto.ca' },
       { '@type': 'CollegeOrUniversity', name: 'CGC Jhanjeri', url: 'https://www.cgc.ac.in' },
     ],
@@ -28,8 +34,8 @@ export function personJsonLd() {
       'Change Management', 'Agile Methodologies', 'Jira and ClickUp',
     ],
     sameAs: [
-      'https://www.linkedin.com/in/singlaanisha',
-      'https://github.com/Anisha-Singla-22',
+      facts.linkedin,
+      facts.github,
       'https://medium.com/@teenytechtrek',
       'https://www.teenytechtrek.com',
       'https://www.techtrekkers.ai',
