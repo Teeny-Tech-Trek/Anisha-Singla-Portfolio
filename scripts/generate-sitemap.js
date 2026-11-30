@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO } from '../src/seo/seoConfig.js';
-import { getAllCaseStudySeo } from '../src/seo/caseStudySeo.js';
+import { getPublishedCaseStudySeo } from '../src/seo/caseStudySeo.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,7 +33,7 @@ async function generateSitemap() {
     // routes from SEO/getAllCaseStudySeo() means a new case study or route
     // can never go missing from the sitemap the way the old hand-written
     // public/sitemap.xml did. /404 is intentionally excluded.
-    const routes = [SEO.home, SEO.about, SEO.projects, SEO.caseStudies, ...getAllCaseStudySeo()];
+    const routes = [SEO.home, SEO.about, SEO.projects, SEO.caseStudies, ...getPublishedCaseStudySeo()];
 
     const body = routes.map(meta => urlEntry(meta, lastmod)).join('\n');
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

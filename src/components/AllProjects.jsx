@@ -93,16 +93,18 @@ const ProjectCard = memo(function ProjectCard({ p }) {
             {p.category}
           </span>
 
-          <span
-            className="font-body text-xs font-semibold px-3 py-1 rounded"
-            style={{
-              background: 'rgba(37,99,235,0.05)',
-              color: '#2563EB',
-              border: '1px solid rgba(37,99,235,0.18)',
-            }}
-          >
-            {p.year}
-          </span>
+          {p.year && (
+            <span
+              className="font-body text-xs font-semibold px-3 py-1 rounded"
+              style={{
+                background: 'rgba(37,99,235,0.05)',
+                color: '#2563EB',
+                border: '1px solid rgba(37,99,235,0.18)',
+              }}
+            >
+              {p.year}
+            </span>
+          )}
         </div>
 
         <h3
@@ -165,12 +167,14 @@ const ProjectCard = memo(function ProjectCard({ p }) {
               paddingTop: '1rem',
             }}
           >
-            <span
-              className="font-body text-xs tracking-widest font-medium"
-              style={{ color: '#2563EB' }}
-            >
-              {p.year}
-            </span>
+            {p.year && (
+              <span
+                className="font-body text-xs tracking-widest font-medium"
+                style={{ color: '#2563EB' }}
+              >
+                {p.year}
+              </span>
+            )}
             {clickable && (
               <span
                 aria-hidden="true"
@@ -408,12 +412,33 @@ export default function AllProjects({ onBack }) {
 
         {/* Grid */}
         <h2 className="sr-only">Project list</h2>
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((p) => (
-            <div key={p.id} className="ap-card">
-              <ProjectCard p={p} isDark={isDark} />
-            </div>
-          ))}
+        <div ref={gridRef}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filtered.filter((p) => p.group !== 'coursework').map((p) => (
+              <div key={p.id} className="ap-card">
+                <ProjectCard p={p} isDark={isDark} />
+              </div>
+            ))}
+          </div>
+
+          {/* Coursework always sits in its own group, below client and product work. */}
+          {filtered.some((p) => p.group === 'coursework') && (
+            <>
+              <h2
+                className="font-title mt-14 mb-6"
+                style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '2rem', letterSpacing: '.05em', color: isDark ? '#FFFFFF' : '#111827' }}
+              >
+                Coursework
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filtered.filter((p) => p.group === 'coursework').map((p) => (
+                  <div key={p.id} className="ap-card">
+                    <ProjectCard p={p} isDark={isDark} />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Empty state */}

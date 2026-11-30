@@ -51,13 +51,16 @@ export const projects = [
     tags: ['Process Mapping', 'Automation PM', 'SOP Design', 'Change Management'],
     featured: false,
     gradient: 'radial-gradient(ellipse at bottom left, rgba(100,180,255,0.10) 0%, transparent 65%)',
+    links: {
+      caseStudy: '/case-studies/five-automations-on-a-factory-floor',
+    },
   },
   {
     id: 3,
     title: 'Tech Trekkers Suite Product Strategy',
     category: 'Product Definition & Strategy',
     year: '2025 – 2026',
-    role: 'Product Owner (NeoScript, NexEstate, NetTwin)',
+    role: 'Product Owner (Neo Script, NexEstate, NetTwin)',
     description:
       'Defined product lines, target personas, tier/credit/BYOK pricing models, and shared agentic workflows. ' + facts.products + '.',
     context:
@@ -65,7 +68,7 @@ export const projects = [
     whatIDid:
       'Defined product lines and target personas, the shared agentic engine architecture, pricing models (tiers, credits, BYOK), the Engage-Capture-Qualify-Act framework, and model selection per feature.',
     whatTeamBuilt:
-      'Engineering team built three working demos: NeoScript (MCP content pipeline), NexEstate (lead capture), and NetTwin (conversational professional twin).',
+      'Engineering team built three working demos: Neo Script (MCP content pipeline), NexEstate (lead capture), and NetTwin (conversational professional twin).',
     outcome:
       'Validated multi-agent patterns internally and produced functional demonstration prototypes; no external commercial users yet.',
     differently:
@@ -73,7 +76,7 @@ export const projects = [
     tags: ['Product Definition', 'Model Selection', 'Pricing Strategy', 'Multi-Agent Strategy'],
     featured: false,
     links: {
-      caseStudy: '/case-studies/multi-agent-content-intelligence-system+conversational-digital-twin-platform',
+      caseStudy: '/case-studies/tech-trekkers-suite-product-strategy',
     },
     gradient: 'radial-gradient(ellipse at top right, rgba(180,100,255,0.10) 0%, transparent 65%)',
   },
@@ -188,9 +191,26 @@ export const projects = [
     gradient: 'radial-gradient(ellipse at top right, rgba(180,140,255,0.10) 0%, transparent 65%)',
   },
   {
+    id: 11,
+    title: 'Sales Harvey Configuration',
+    category: 'AI Agent Configuration',
+    // TODO(Anisha): the year, and one line on your role.
+    year: '',
+    role: '',
+    description:
+      'Offer design, target customers and guardrails for an open-source AI sales agent, configured for Teeny Tech Trek.',
+    tags: ['Offer design', 'Customer targeting', 'Guardrails', 'Prompt rules'],
+    featured: false,
+    gradient: 'radial-gradient(ellipse at bottom right, rgba(100,180,255,0.10) 0%, transparent 65%)',
+    links: {
+      code: 'https://github.com/Anisha-Singla-22/Sales_Harvey',
+    },
+  },
+  {
     id: 9,
     title: 'Transfer-Learning Image Classifier (Coursework)',
-    category: facts.georgeBrownShort + ' Coursework',
+    category: 'Coursework',
+    group: 'coursework',
     year: '2023',
     role: 'Team Coursework — Data, Evaluation & Write-Up',
     description:
@@ -215,11 +235,12 @@ export const projects = [
   {
     id: 10,
     title: 'Jigsaw Toxic-Comment Classifier (Coursework)',
-    category: facts.georgeBrownShort + ' Coursework',
+    category: 'Coursework',
+    group: 'coursework',
     year: '2023',
     role: 'Team Coursework — Data Preparation & Baseline Model',
     description:
-      'Graduate coursework at ' + facts.georgeBrownShort + ' managing data cleaning, tokenization, TF-IDF pipelines, and baseline classification models across 159K discussion comments.',
+      'Team coursework. Graduate coursework at ' + facts.georgeBrownShort + ' managing data cleaning, tokenization, TF-IDF pipelines, and baseline classification models across 159K discussion comments.',
     context:
       'Graduate coursework at ' + facts.georgeBrownShort + ' exploring multi-label text moderation and evaluation metrics.',
     whatIDid:
@@ -233,5 +254,42 @@ export const projects = [
     tags: ['Coursework', 'NLP & Preprocessing', 'Baseline Modeling', facts.georgeBrownShort],
     featured: false,
     gradient: 'radial-gradient(ellipse at bottom right, rgba(100,180,255,0.10) 0%, transparent 65%)',
+    links: {
+      code: 'https://github.com/Anisha-Singla-22/Jigsaw',
+    },
+  },
+  {
+    id: 12,
+    title: 'ShakeGen (Coursework)',
+    category: 'Coursework',
+    group: 'coursework',
+    year: '2023',
+    role: 'Coursework for AASD-4011, Advanced Mathematics for Deep Learning',
+    description:
+      'A character-level language model, written as coursework at ' + facts.georgeBrownShort + '.',
+    tags: ['Coursework', 'Language Modeling', 'GRU / RNN', 'TensorFlow'],
+    featured: false,
+    gradient: 'radial-gradient(ellipse at top right, rgba(180,140,255,0.10) 0%, transparent 65%)',
+    links: {
+      code: 'https://github.com/Anisha-Singla-22/Shakegen',
+      caseStudy: '/case-studies/shakegen-character-level-language-model',
+    },
+  },
+  {
+    id: 13,
+    title: 'ML & NLP Suite (Coursework)',
+    category: 'Coursework',
+    group: 'coursework',
+    // TODO(Anisha): the year, one line on what the suite covers, one line on
+    // your role, and three or four tags. Nothing about it is on the site yet.
+    year: '',
+    role: '',
+    description: '',
+    tags: ['Coursework'],
+    featured: false,
+    gradient: 'radial-gradient(ellipse at bottom right, rgba(100,180,255,0.10) 0%, transparent 65%)',
+    links: {
+      code: 'https://github.com/Anisha-Singla-22/ML-NLP-suite',
+    },
   },
 ];

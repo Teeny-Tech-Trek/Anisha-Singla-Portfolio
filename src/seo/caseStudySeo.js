@@ -25,6 +25,7 @@ function buildCaseStudyMeta(study) {
     path: `/case-studies/${study.slug}`,
     title: `${study.detail.headline} - Case Study | Anisha Singla`,
     description: study.description,
+    ...(study.draft ? { robots: 'noindex, follow' } : {}),
     jsonLd: [
       caseStudyJsonLd(study),
       breadcrumbJsonLd([
@@ -43,4 +44,9 @@ export function getCaseStudySeo(slug) {
 
 export function getAllCaseStudySeo() {
   return caseStudies.map(buildCaseStudyMeta);
+}
+
+// Finished case studies only, for the sitemap.
+export function getPublishedCaseStudySeo() {
+  return caseStudies.filter((study) => !study.draft).map(buildCaseStudyMeta);
 }

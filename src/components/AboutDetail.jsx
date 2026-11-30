@@ -112,11 +112,10 @@ const timeline = [
 ];
 
 const roles = [
-  'AI Business Analyst',
+  'AI Solutions Consultant',
   'AI Implementation Specialist',
   'AI Enablement Specialist',
   'Business Systems Analyst (AI)',
-  'AI Solutions Consultant',
   'Technical Project Manager (AI)',
 ];
 
@@ -340,7 +339,7 @@ export default function AboutDetail() {
           <SectionEyebrow index="04" label="What I'm Looking For" />
           <div className="flex flex-col gap-6 text-sm md:text-base text-white/65 font-light leading-relaxed">
             <p>
-              I'm seeking full-time AI Business Analyst, AI Implementation, and AI Enablement roles in the Greater Toronto Area (or Remote in Canada) where owning requirements and seeing an AI implementation through to adoption is the whole job.
+              {facts.availability}. I am looking for a full-time role in an established delivery team, where owning requirements and seeing an AI implementation through to adoption is the whole job.
             </p>
             <div>
               <p className="font-semibold text-white text-sm mb-3">Target Roles:</p>

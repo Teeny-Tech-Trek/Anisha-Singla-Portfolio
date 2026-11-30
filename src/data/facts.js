@@ -23,7 +23,7 @@ export const facts = {
     { title: "Support Advisor", org: "startGBC, George Brown College", dates: "Sep 2023 to Dec 2023" },
     { title: "IT Implementation and Coordination Specialist", org: "Appu International", dates: "Sep 2021 to Jul 2022" },
   ],
-  products: "Three products on one shared agentic engine: Neo Scripting, NexEstate and NetTwin",
+  products: "Three products on one shared agentic engine: Neo Script, NexEstate and NetTwin",
   onlySaving: "about 10 hours a week (staff estimate) from five process automations at Appu International",
   rotman: "Generative and Agentic AI for Business: Driving Growth and Competitive Advantage, Rotman School of Management (in progress)",
   georgeBrown: "George Brown Polytechnic (formerly George Brown College)",

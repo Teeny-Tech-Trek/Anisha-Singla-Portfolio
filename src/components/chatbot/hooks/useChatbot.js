@@ -30,7 +30,7 @@ const initialMessages = [
 ];
 
 const PRESET_INSTANT_RESPONSES = {
-  "AI projects": `- **AI Search Visibility Platform (AEO/GEO)**: Method definition and product requirements for AI visibility audits across ChatGPT, Gemini, and Perplexity.\n\n- **Export Process Automations**: Process mapping and 5 automations for quotation and production reporting at Appu International.\n\n- **Tech Trekkers Suite Strategy**: Product definition across NeoScript, NexEstate, and NetTwin.\n\n[Explore Selected Work](#projects)`,
+  "AI projects": `- **AI Search Visibility Platform (AEO/GEO)**: Method definition and product requirements for AI visibility audits across ChatGPT, Gemini, and Perplexity.\n\n- **Export Process Automations**: Process mapping and 5 automations for quotation and production reporting at Appu International.\n\n- **Tech Trekkers Suite Strategy**: Product definition across Neo Script, NexEstate, and NetTwin.\n\n[Explore Selected Work](#projects)`,
 
   "Tech stack": `- **Analysis & Delivery**: Requirements elicitation, user stories, acceptance criteria with failure cases, process mapping, SOP authoring, Jira, ClickUp.\n\n- **AI Solution Design**: Use-case discovery & prioritisation, RAG & agent workflows, human-in-the-loop design, model selection across Anthropic, OpenAI, Gemini, and Azure OpenAI.\n\n- **Tools & Enablement**: n8n workflow design & review, data modelling for PostgreSQL & MongoDB, Microsoft Excel.\n\n[View Skills](#skills)`,
 

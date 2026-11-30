@@ -52,7 +52,7 @@ const experiences = [
       'Ran discovery, scoping, and proposals on 15 engagements for 10 clients across six industries: wrote proposals, pricing models, and statements of work (SOW), winning paid work with 5-star client reviews. Several engagements are under NDA and described only in conversation.',
       'Turned ambiguous requirements into specifications, user stories, and acceptance criteria, set sprint priorities and budgets, and signed off on releases built by a team of up to five engineers, employees, and contractors.',
       'Defined method and functional requirements for an AI search visibility (AEO/GEO) platform built with a partner studio on n8n, Python, and Gemini: Discover, Fix, Publish, Monitor, Benchmark.',
-      'Set product strategy for three in-house products on a shared agentic engine (NeoScript, NexEstate, NetTwin): target users, pricing models, and model selection. Built by the engineering team; live as demos.',
+      'Set product strategy for three in-house products on a shared agentic engine (Neo Script, NexEstate, NetTwin): target users, pricing models, and model selection. Built by the engineering team; live as demos.',
       'Delivered solo generative image and video previsualisation for an ecotourism pitch (Orlina Ventures) using Google Flow and generative tools; paid and publicly credited.',
       'Facilitated "Unlock AI", a hands-on workshop for business owners; delivered product demonstrations at TiECon Chandigarh 2026.',
       'Since September 2026, the consultancy runs day to day under its team lead; I own client relationships, priorities, and budgets.',

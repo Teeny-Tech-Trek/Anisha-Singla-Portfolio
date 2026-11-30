@@ -1,13 +1,134 @@
-import { facts } from './facts.js';
+import { facts, getRole } from './facts.js';
 
 // 5 AI case studies. All content (descriptions, tags, detail sections) is extracted from
 // the source PDFs in public/case-studies/. `year` is intentionally blank — none of the
 // source documents carry a date. Categories drive both the filter tabs and the
 // right-side card pill. Each study's `detail` object powers the /case-studies/:slug page.
+// Every case study page written from here on uses the same seven headings, in
+// this order. A heading with no confirmed fact carries a TODO(Anisha) question
+// instead of invented text.
+export const SEVEN_HEADINGS = [
+  'The problem',
+  'Constraints',
+  'What I decided',
+  'What the engineers built',
+  'How it was checked',
+  'Outcome',
+  'My role',
+];
+
+const sevenSections = (answers) =>
+  SEVEN_HEADINGS.map((heading) => ({
+    heading,
+    blocks: [].concat(answers[heading]).map((text) => ({ type: 'text', text })),
+  }));
+
+const PM_ROLE = getRole('Appu International', 'Project Manager');
+const GRADIENT = 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%)';
+
 export const caseStudies = [
   {
-    id: 1,
+    id: 9,
     number: '01',
+    slug: 'retrieval-assistant-for-our-own-website',
+    category: 'RAG & Knowledge',
+    title: 'A Retrieval Assistant',
+    subtitle: 'for Our Own Website',
+    description: "Teeny Tech Trek's website chatbot and Neo Script.",
+    tags: ['Retrieval', 'Website Chatbot', 'Neo Script'],
+    year: '',
+    pdfUrl: null,
+    gradient: GRADIENT,
+    // Not finished: kept out of search engines and the sitemap until the TODOs
+    // below are answered. Remove this line when the page is ready.
+    draft: true,
+    detail: {
+      headline: 'A retrieval assistant for our own website',
+      summary: "Teeny Tech Trek's website chatbot and Neo Script.",
+      sections: sevenSections({
+        'The problem': 'TODO(Anisha): What question were visitors asking that the old site could not answer?',
+        'Constraints': 'TODO(Anisha): What limits did you have to work within (budget, time, data, tools, privacy)?',
+        'What I decided': 'TODO(Anisha): Which retrieval approach did you choose and which did you reject, and why?',
+        'What the engineers built': 'TODO(Anisha): What did the engineers build, and from which components?',
+        'How it was checked': 'TODO(Anisha): How did you check the answers before sign-off?',
+        'Outcome': 'TODO(Anisha): What changed after launch? Describe it in words; no numbers until you confirm them.',
+        'My role': 'TODO(Anisha): What did you personally own, from the first requirement to the sign-off?',
+      }),
+    },
+  },
+  {
+    id: 10,
+    number: '02',
+    slug: 'five-automations-on-a-factory-floor',
+    category: 'Process Automation',
+    title: 'Five Automations',
+    subtitle: 'on a Factory Floor',
+    description:
+      'Five process automations across quotation, order tracking and production reporting at a precision spare-parts exporter, specified by me and built by a developer I managed.',
+    tags: ['Process Mapping', 'Automation PM', 'SOP Design', 'Change Management'],
+    year: '2024 – 2026',
+    pdfUrl: null,
+    gradient: GRADIENT,
+    detail: {
+      headline: 'Five automations on a factory floor',
+      summary:
+        'Five process automations across quotation, order tracking and production reporting at a precision spare-parts exporter. I specified them and managed the developer who built them.',
+      sections: sevenSections({
+        'The problem':
+          'A precision spare-parts exporter handled domestic and international orders through fragmented, manual paper-and-spreadsheet workflows.',
+        'Constraints': 'TODO(Anisha): What limits shaped this work (team size, budget, existing systems, time on the floor)?',
+        'What I decided': [
+          'I specified five process automations across quotation, order tracking and production reporting.',
+          'I also set up the export documentation process (commercial invoices, packing lists, certificates of origin and freight-forwarder coordination) with a checklist, so that others could run it.',
+        ],
+        'What the engineers built':
+          'A developer I managed built the five automations and the integrations connecting shop-floor status with management reports.',
+        'How it was checked': 'TODO(Anisha): How did you check each automation before staff relied on it?',
+        'Outcome': [
+          'Saved ' + facts.onlySaving + '.',
+          'Some automations lapsed after I left. Handover needs a dedicated process owner on the floor, not only documentation.',
+        ],
+        'My role':
+          PM_ROLE.title + ' at ' + PM_ROLE.org + ', ' + PM_ROLE.dates + '. I specified the automations and managed the developer who built them.',
+      }),
+    },
+  },
+  {
+    id: 11,
+    number: '03',
+    slug: 'tech-trekkers-suite-product-strategy',
+    category: 'Product Strategy',
+    title: 'Tech Trekkers Suite',
+    subtitle: 'Product Strategy',
+    description:
+      'Product lines, target personas, pricing models and model selection for ' + facts.products.charAt(0).toLowerCase() + facts.products.slice(1) + '.',
+    tags: ['Product Definition', 'Model Selection', 'Pricing Strategy', 'Multi-Agent Strategy'],
+    year: '2025 – 2026',
+    pdfUrl: null,
+    gradient: GRADIENT,
+    detail: {
+      headline: 'Tech Trekkers Suite product strategy',
+      summary: facts.products + '. I set the product strategy; the engineering team built the demonstrations.',
+      sections: sevenSections({
+        'The problem':
+          'The engineering team had bench capacity between client engagements. We used it to build proof-of-concept AI productivity products.',
+        'Constraints': 'TODO(Anisha): What limits shaped the suite (bench time, budget, model costs, no dedicated sales effort)?',
+        'What I decided':
+          'I defined the product lines and target personas, the shared agentic engine architecture, the pricing models (tiers, credits, BYOK), the Engage-Capture-Qualify-Act framework, and the model selection per feature.',
+        'What the engineers built':
+          'The engineering team built three working demos: Neo Script (MCP content pipeline), NexEstate (lead capture) and NetTwin (conversational professional twin).',
+        'How it was checked': 'TODO(Anisha): How did you review each demo before calling it working?',
+        'Outcome': [
+          'Validated multi-agent patterns internally and produced functional demonstration prototypes; no external commercial users yet.',
+          'Next time I would validate one focused product with ten active users before expanding into a three-product suite.',
+        ],
+        'My role': 'Product owner for Neo Script, NexEstate and NetTwin.',
+      }),
+    },
+  },
+  {
+    id: 1,
+    number: '04',
     slug: 'agentic-workflow-automation-system',
     category: 'Agentic Systems',
     title: 'Agentic Workflow',
@@ -125,7 +246,7 @@ export const caseStudies = [
   },
   {
     id: 2,
-    number: '02',
+    number: '05',
     slug: 'rag-business-knowledge-assistant',
     category: 'RAG & Knowledge',
     title: 'RAG-Based',
@@ -251,7 +372,7 @@ export const caseStudies = [
   },
   {
     id: 3,
-    number: '03',
+    number: '06',
     slug: 'multi-agent-content-intelligence-system',
     category: 'Agentic Systems',
     title: 'Multi-Agent',
@@ -267,7 +388,7 @@ export const caseStudies = [
       subheadline: 'From One Brief to Research-Backed Blog and Social Content',
       summary:
         "I built a multi-agent system that turns a single brief into research-backed, citation-grounded content — blog or social — without a human writing each stage by hand. Specialized agents research, plan, write, optimize, and finalize in a controlled sequence, and every factual claim traces back to a real source. It's not a chatbot that drafts text; it's an orchestrated production pipeline with traceability built in.",
-      lead: 'This use case uses NeoScript, the agentic content engine I designed and built, as the worked example.',
+      lead: 'This use case uses Neo Script, the agentic content engine I designed and built, as the worked example.',
       sections: [
         {
           heading: 'The problem: content production is a slow chain of manual steps',
@@ -288,7 +409,7 @@ export const caseStudies = [
         {
           heading: 'The solution: specialized agents in a controlled workflow',
           blocks: [
-            { type: 'text', text: 'NeoScript breaks the job into scoped agents, each with one responsibility and a strict role, run in a fixed order so the output is predictable rather than improvised:' },
+            { type: 'text', text: 'Neo Script breaks the job into scoped agents, each with one responsibility and a strict role, run in a fixed order so the output is predictable rather than improvised:' },
             {
               type: 'bullets',
               items: [
@@ -377,7 +498,7 @@ export const caseStudies = [
   },
   {
     id: 4,
-    number: '04',
+    number: '07',
     slug: 'responsible-ai-governance-framework',
     category: 'Responsible AI',
     title: 'Responsible AI',
@@ -478,7 +599,7 @@ export const caseStudies = [
   },
   {
     id: 5,
-    number: '05',
+    number: '08',
     slug: 'transfer-learning-image-classification',
     category: 'Deep Learning',
     title: 'Transfer Learning',
@@ -625,7 +746,7 @@ export const caseStudies = [
   },
   {
     id: 6,
-    number: '06',
+    number: '09',
     slug: 'shakegen-character-level-language-model',
     category: 'Deep Learning',
     title: 'ShakeGen',
@@ -760,7 +881,7 @@ export const caseStudies = [
   },
   {
     id: 7,
-    number: '07',
+    number: '10',
     slug: '4d-framework-ai-fluency',
     category: 'AI Fluency',
     title: 'The 4D Framework',
@@ -1063,7 +1184,7 @@ export const caseStudies = [
   },
   {
     id: 8,
-    number: '08',
+    number: '11',
     slug: 'conversational-digital-twin-platform',
     category: 'Conversational AI & Digital Twins',
     title: 'NetTwin',

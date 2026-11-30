@@ -90,17 +90,19 @@ function ProjectCard({ p, featured = false }) {
             {p.category}
           </span>
 
-          <span
-            className="font-body text-[10px] tracking-widest uppercase px-2.5 py-1 rounded shrink-0"
-            style={{
-              background: 'rgba(37,99,235,0.05)',
-              color: '#2563EB',
-              border: '1px solid rgba(37,99,235,0.18)',
-              fontWeight: 600,
-            }}
-          >
-            {p.year}
-          </span>
+          {p.year && (
+            <span
+              className="font-body text-[10px] tracking-widest uppercase px-2.5 py-1 rounded shrink-0"
+              style={{
+                background: 'rgba(37,99,235,0.05)',
+                color: '#2563EB',
+                border: '1px solid rgba(37,99,235,0.18)',
+                fontWeight: 600,
+              }}
+            >
+              {p.year}
+            </span>
+          )}
         </div>
 
         {/* Title */}
@@ -171,12 +173,14 @@ function ProjectCard({ p, featured = false }) {
               paddingTop: '1rem',
             }}
           >
-            <span
-              className="font-body text-xs tracking-widest font-medium"
-              style={{ color: '#2563EB' }}
-            >
-              {p.year}
-            </span>
+            {p.year && (
+              <span
+                className="font-body text-xs tracking-widest font-medium"
+                style={{ color: '#2563EB' }}
+              >
+                {p.year}
+              </span>
+            )}
             {clickable && (
               <span
                 aria-hidden="true"

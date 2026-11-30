@@ -32,20 +32,32 @@ function WorkCard({ w }) {
         {w.title}
       </h3>
 
-      <div className="mb-4">
-        <p style={LABEL_STYLE}>Problem</p>
-        <p style={TEXT_STYLE}>{w.problem}</p>
-      </div>
+      {w.summary && (
+        <div className="mb-5 flex-1">
+          <p style={TEXT_STYLE}>{w.summary}</p>
+        </div>
+      )}
 
-      <div className="mb-4">
-        <p style={LABEL_STYLE}>Approach</p>
-        <p style={TEXT_STYLE}>{w.approach}</p>
-      </div>
+      {w.problem && (
+        <div className="mb-4">
+          <p style={LABEL_STYLE}>Problem</p>
+          <p style={TEXT_STYLE}>{w.problem}</p>
+        </div>
+      )}
 
-      <div className="mb-5 flex-1">
-        <p style={LABEL_STYLE}>Outcome</p>
-        <p className="font-body" style={{ ...TEXT_STYLE, color: 'var(--text-primary)', fontWeight: 500 }}>{w.outcome}</p>
-      </div>
+      {w.approach && (
+        <div className="mb-4">
+          <p style={LABEL_STYLE}>Approach</p>
+          <p style={TEXT_STYLE}>{w.approach}</p>
+        </div>
+      )}
+
+      {w.outcome && (
+        <div className="mb-5 flex-1">
+          <p style={LABEL_STYLE}>Outcome</p>
+          <p className="font-body" style={{ ...TEXT_STYLE, color: 'var(--text-primary)', fontWeight: 500 }}>{w.outcome}</p>
+        </div>
+      )}
 
       <button
         type="button"
@@ -69,7 +81,7 @@ export default function SelectedWork() {
           className="font-body text-base leading-relaxed mb-14"
           style={{ color: 'var(--text-secondary)', fontWeight: 400, maxWidth: '640px' }}
         >
-          Three engagements, each broken down by problem, approach, and a measured outcome.
+          Three case studies, each broken down by problem, approach and outcome.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

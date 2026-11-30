@@ -17,7 +17,7 @@ export const suiteProducts = [
   },
   {
     id: 'neo-script',
-    title: 'Neo-Script',
+    title: 'Neo Script',
     description:
       'An MCP-native multi-agent content pipeline with researcher and writer agents, custom reference ingestion through RAG, and source-cited auditable output. Runs natively inside Claude Desktop, Cursor and Windsurf.',
     live: 'https://neoscript.techtrekkers.ai/',
