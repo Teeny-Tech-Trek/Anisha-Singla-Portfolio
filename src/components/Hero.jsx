@@ -105,6 +105,9 @@ const CSS = `
   }
   .hero-badge-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: ${ACCENT}; }
   .hero-visual { width: 100%; max-width: 34rem; justify-self: end; }
+  /* The scene can be dragged to spin it; vertical swipes still scroll the page. */
+  .hero-visual canvas { cursor: grab; touch-action: pan-y; }
+  .hero-visual canvas.is-dragging { cursor: grabbing; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-button { transition: none; }
