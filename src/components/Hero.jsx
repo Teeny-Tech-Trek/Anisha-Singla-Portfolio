@@ -261,35 +261,51 @@ export default function Hero() {
     return () => window.cancelAnimationFrame(raf);
   }, []);
 
-  // Ensure video always plays unmuted. If browser autoplay policy temporarily
-  // holds audio on cold load, any user interaction instantly un-mutes and rewinds
-  // so the spoken greeting is heard clearly from the beginning.
+  // Turn the sound on at the visitor's first real interaction, and rewind so the
+  // spoken greeting is heard from the beginning.
+  //
+  // Browsers only allow sound after a genuine gesture (click, tap, key press).
+  // Scrolling, wheel and touchstart are NOT gestures: un-muting from those makes
+  // the browser pause the video instead, which left it frozen on its first frame.
+  // So we only act on real gestures, and if the browser still refuses sound we
+  // fall back to muted playback rather than leaving the video stopped.
   useEffect(() => {
     const unlock = () => {
       const v = videoRef.current;
       if (!v) return;
       if (!isHeroInViewRef.current) return;
+      if (unmutedEverRef.current && !v.muted) return;
 
-      if (v.muted || !unmutedEverRef.current) {
-        v.muted = false;
-        v.volume = 1;
-        const wasMuted = !unmutedEverRef.current;
-        unmutedEverRef.current = true;
-        videoStoppedRef.current = false;
+      const activation = navigator.userActivation;
+      if (activation && !activation.isActive) return;
 
-        if (wasMuted && (v.currentTime > 0.4 || v.ended)) {
-          try {
-            v.currentTime = 0;
-            setStage(0);
-          } catch {
-            /* ignore seek error */
-          }
+      const firstUnmute = !unmutedEverRef.current;
+      v.muted = false;
+      v.volume = 1;
+
+      if (firstUnmute && (v.currentTime > 0.4 || v.ended)) {
+        try {
+          v.currentTime = 0;
+          setStage(0);
+        } catch {
+          /* ignore seek error */
         }
-        v.play()?.catch?.(() => { });
       }
+
+      Promise.resolve(v.play())
+        .then(() => {
+          unmutedEverRef.current = true;
+          videoStoppedRef.current = false;
+        })
+        .catch(() => {
+          // Sound still not allowed: keep the video moving silently and let the
+          // next gesture try again.
+          v.muted = true;
+          v.play()?.catch?.(() => { });
+        });
     };
 
-    const events = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'touchend', 'scroll', 'wheel'];
+    const events = ['pointerup', 'click', 'keydown', 'touchend'];
     events.forEach((e) => window.addEventListener(e, unlock, { passive: true }));
     return () => {
       events.forEach((e) => window.removeEventListener(e, unlock));
