@@ -1,5 +1,6 @@
 import { useFadeUp, useStaggerLeft, useStaggerRight } from '../hooks/useGsap';
 import { facts } from '../data/facts';
+import Stat from './Stat';
 import { navigateTo, ROUTES } from '../routes';
 import { useTheme } from '../context/ThemeContext';
 
@@ -13,7 +14,7 @@ const STAT_SUBS = {
   'Years in applied AI': 'Team of up to 5 engineers',
 };
 
-const stats = facts.stats.map((s) => ({ value: String(s.value), label: s.label, sub: STAT_SUBS[s.label] }));
+const stats = facts.stats.map((s) => ({ ...s, sub: STAT_SUBS[s.label] }));
 
 export default function About() {
   const { isDark } = useTheme();
@@ -75,27 +76,32 @@ export default function About() {
           {/* Right stat cards */}
           <div ref={rightRef} className="flex flex-col gap-5">
             {stats.map(s => (
-              <div key={s.label} className="stagger-r card flex items-center gap-5 p-5"
+              <Stat
+                key={s.label}
+                value={s.value}
+                label={s.label}
+                className="stagger-r card flex items-center gap-5 p-5"
                 style={{
                   borderLeft: `3px solid ${accent}`,
                   background: isDark ? '#0B2D62' : '#FFFFFF',
                   border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
                   borderLeftColor: accent,
                   borderLeftWidth: '3px',
-                }}>
-                <div className="font-title shrink-0" style={{
+                }}
+                valueClassName="font-title shrink-0"
+                valueStyle={{
                   fontFamily: "'Bebas Neue',sans-serif",
                   fontSize: '3.2rem',
                   color: accent,
                   lineHeight: 1,
                   minWidth: '5.5rem',
                   textShadow: isDark ? '0 0 20px rgba(255,255,255,0.22)' : 'none',
-                }}>{s.value}</div>
-                <div>
-                  <p className="font-body font-semibold text-lg" style={{ color: isDark ? '#FFFFFF' : '#111827' }}>{s.label}</p>
-                  <p className="font-body text-sm mt-0.5" style={{ color: isDark ? 'rgba(255,255,255,0.6)' : '#6B7280' }}>{s.sub}</p>
-                </div>
-              </div>
+                }}
+                labelClassName="font-body font-semibold text-lg"
+                labelStyle={{ color: isDark ? '#FFFFFF' : '#111827' }}
+              >
+                <p className="font-body text-sm mt-0.5" style={{ color: isDark ? 'rgba(255,255,255,0.6)' : '#6B7280' }}>{s.sub}</p>
+              </Stat>
             ))}
 
             <div className="stagger-r card p-5 mt-1"

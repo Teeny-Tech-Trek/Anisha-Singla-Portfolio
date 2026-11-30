@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // The real number is in the HTML. The count-up is decoration, so a crawler, a
 // link preview or a visitor without JavaScript never sees zero.
-export default function Stat({ value, label, className = '', valueClassName = '', labelClassName = '', valueStyle, labelStyle }) {
+export default function Stat({ value, label, className = '', valueClassName = '', labelClassName = '', valueStyle, labelStyle, style, children }) {
   const el = useRef();
 
   useGSAP(() => {
@@ -25,9 +25,16 @@ export default function Stat({ value, label, className = '', valueClassName = ''
   }, [value]);
 
   return (
-    <div className={className}>
+    <div className={className} style={style}>
       <span ref={el} className={valueClassName} style={valueStyle}>{value}</span>
-      <p className={labelClassName} style={labelStyle}>{label}</p>
+      {children ? (
+        <div>
+          <p className={labelClassName} style={labelStyle}>{label}</p>
+          {children}
+        </div>
+      ) : (
+        <p className={labelClassName} style={labelStyle}>{label}</p>
+      )}
     </div>
   );
 }

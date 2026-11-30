@@ -839,3 +839,20 @@ textarea:focus-visible,
 
 }
 
+
+
+/* ── Reduced motion ───────────────────────────────────────────────
+   Every CSS animation and transition finishes at once, so nothing moves and
+   nothing is left half-way. GSAP is handled in providers/LenisProvider.jsx. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

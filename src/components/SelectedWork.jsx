@@ -1,5 +1,7 @@
 import { selectedWork } from '../data/selectedWorkData';
+import { useRef } from 'react';
 import { navigateTo, ROUTES } from '../routes';
+import { useReveal } from '../hooks/useGsap';
 
 const LABEL_STYLE = {
   fontFamily: "'DM Sans', sans-serif",
@@ -22,6 +24,7 @@ const TEXT_STYLE = {
 function WorkCard({ w }) {
   return (
     <div
+      data-reveal
       className="h-full flex flex-col p-7"
       style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderTop: '2px solid var(--border-gold)' }}
     >
@@ -72,8 +75,11 @@ function WorkCard({ w }) {
 }
 
 export default function SelectedWork() {
+  const scope = useRef(null);
+  useReveal(scope);
+
   return (
-    <section id="selected-work" className="py-20 md:py-28 px-6 md:px-14" style={{ background: 'var(--bg-primary)' }}>
+    <section ref={scope} id="selected-work" className="py-20 md:py-28 px-6 md:px-14" style={{ background: 'var(--bg-primary)' }}>
       <div className="max-w-7xl mx-auto">
         <p className="section-label">01 / Case Studies</p>
         <h2 className="section-title mb-6" style={{ color: 'var(--text-primary)' }}>Case Studies</h2>

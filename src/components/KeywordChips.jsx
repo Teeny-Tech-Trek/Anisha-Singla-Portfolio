@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Reusable dark keyword-chip grid with a white highlight that cycles across the
 // chips. Chip look matches the site's existing chips (the Skills terminal tags:
@@ -10,13 +10,18 @@ const MONO = "'JetBrains Mono','SF Mono',monospace";
 export default function KeywordChips({ items, intervalMs = 1400 }) {
   const [active, setActive] = useState(-1);
 
-  useEffect(() => {
-    if (!items || items.length === 0) return undefined;
+  const rootRef = useRef(null);
 
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The highlight only cycles while the pointer is over the chips; otherwise
+  // they sit still. Never with reduced motion.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !items || items.length === 0) return undefined;
+
     let id;
 
     const start = () => {
+      if (id || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       setActive(0);
       id = setInterval(() => {
         setActive(prev => (prev + 1) % items.length);
@@ -29,18 +34,17 @@ export default function KeywordChips({ items, intervalMs = 1400 }) {
       setActive(-1);
     };
 
-    const apply = () => (mq.matches ? stop() : start());
-
-    apply();
-    mq.addEventListener('change', apply);
+    el.addEventListener('pointerenter', start);
+    el.addEventListener('pointerleave', stop);
     return () => {
       stop();
-      mq.removeEventListener('change', apply);
+      el.removeEventListener('pointerenter', start);
+      el.removeEventListener('pointerleave', stop);
     };
   }, [items, intervalMs]);
 
   return (
-    <div className="flex flex-wrap gap-2.5">
+    <div ref={rootRef} className="flex flex-wrap gap-2.5">
       {items.map((label, i) => {
         const on = i === active;
         return (

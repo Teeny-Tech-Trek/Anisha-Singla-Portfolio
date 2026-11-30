@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from './motion';
+
 export const SECTION_SCROLL_EVENT = 'app:section-scroll';
 
 const DEFAULT_SCROLL_DURATION = 1.2;
@@ -151,13 +153,16 @@ export function scrollToTarget(target, options = {}) {
 
   const {
     offset = 0,
-    immediate = false,
+    immediate: requestedImmediate = false,
     lock = false,
     force = true,
     duration = DEFAULT_SCROLL_DURATION,
     easing = DEFAULT_SCROLL_EASING,
     onComplete,
   } = options;
+
+  // Jump straight there when the visitor asked for reduced motion.
+  const immediate = requestedImmediate || prefersReducedMotion();
 
   if (lenisInstance) {
     lenisInstance.resize?.();

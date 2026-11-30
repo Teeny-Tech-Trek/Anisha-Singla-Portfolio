@@ -10,8 +10,16 @@ import {
   setHash,
   setLenisInstance,
 } from '../utils/scroll';
+import { prefersReducedMotion } from '../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// With reduced motion, every GSAP animation on the site finishes at once:
+// content still ends in its final, visible state, it just does not travel there.
+const REDUCED_MOTION = prefersReducedMotion();
+if (REDUCED_MOTION) {
+  gsap.globalTimeline.timeScale(200);
+}
 
 const LENIS_OPTIONS = {
   duration: 1.2,
@@ -26,7 +34,10 @@ const LENIS_OPTIONS = {
 
 export default function LenisProvider({ children }) {
   useLayoutEffect(() => {
-    const lenis = new Lenis(LENIS_OPTIONS);
+    // No smoothed scrolling with reduced motion: the page scrolls natively.
+    const lenis = new Lenis(
+      REDUCED_MOTION ? { ...LENIS_OPTIONS, smoothWheel: false, syncTouch: false } : LENIS_OPTIONS
+    );
     const handleLenisScroll = () => ScrollTrigger.update();
 
     setLenisInstance(lenis);

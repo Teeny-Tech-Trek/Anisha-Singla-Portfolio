@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { navigateTo, ROUTES } from '../routes';
 import { facts, getRole } from '../data/facts';
+import Stat from './Stat';
 import { useSeo } from '../hooks/useSeo';
 import { SEO } from '../seo/seoConfig';
 
@@ -244,10 +245,14 @@ export default function AboutDetail() {
               {/* Quick stat strip */}
               <div className="flex flex-wrap gap-8 mt-4 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                 {facts.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-title text-white" style={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}>{stat.value}</p>
-                    <p className="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5">{stat.label}</p>
-                  </div>
+                  <Stat
+                    key={stat.label}
+                    value={stat.value}
+                    label={stat.label}
+                    valueClassName="font-title text-white block"
+                    valueStyle={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}
+                    labelClassName="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5"
+                  />
                 ))}
               </div>
             </div>

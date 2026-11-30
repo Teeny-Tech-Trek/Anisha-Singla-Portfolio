@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import gsap from 'gsap';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { navigateTo, navigateToSection, ROUTES } from '../routes';
 import { useTheme } from '../context/ThemeContext';
@@ -30,16 +29,6 @@ export default function Navbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // GSAP entrance
-  useEffect(() => {
-    const tween = gsap.fromTo(
-      navRef.current,
-      { y: -80, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.2 }
-    );
-    return () => tween.kill();
   }, []);
 
   const go = (link) => {

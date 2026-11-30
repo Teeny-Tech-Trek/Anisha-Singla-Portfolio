@@ -555,3 +555,28 @@ export function useTimeline(options = {}) {
     }
   );
 }
+
+// Fade-and-rise for anything marked `data-reveal` inside `scope`.
+// Uses gsap.from, so the markup is visible by default: if this never runs
+// (script error, reduced motion), the content is simply there.
+export function useReveal(scope) {
+  useEffect(() => {
+    const root = scope.current;
+    if (!root) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('[data-reveal]', root).forEach((el) =>
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        })
+      );
+    }, root);
+
+    return () => ctx.revert();
+  }, [scope]);
+}

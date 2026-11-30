@@ -3,12 +3,19 @@ import { useTheme } from '../context/ThemeContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getReplayScrollTrigger } from '../hooks/useGsap';
+import { prefersReducedMotion } from '../utils/motion';
+import PipelineLoop from './PipelineLoop';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Marks `ref.current` with `data-offscreen` as it enters/leaves the viewport
-// (+200px margin) so decorative CSS keyframe loops (.ai-anim/.bd-anim)
-// can be paused via CSS instead of animating forever off-screen.
+// How long a visual keeps moving after its block scrolls into view.
+const MOTION_WINDOW_MS = 6000;
+
+// The decorative loops inside each visual only run when the visitor has done
+// something: for a few seconds after the block scrolls into view, and while the
+// pointer is over it. Otherwise they are paused (and always paused off screen).
+// `data-offscreen="true"` pauses the CSS loops (see the <style> at the bottom of
+// this file); the endless GSAP pulses inside the block are paused directly.
 function useOffscreenPause(ref, onVisibilityChange) {
   const notifyVisibility = useEffectEvent((visible) => onVisibilityChange?.(visible));
 
@@ -16,16 +23,73 @@ function useOffscreenPause(ref, onVisibilityChange) {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
 
+    const reduced = prefersReducedMotion();
+    let inView = false;
+    let hovered = false;
+    let windowOpen = false;
+    let windowTimer;
+    let lastActive = null;
+
+    const isActive = () => !reduced && inView && (windowOpen || hovered);
+
+    const syncLoops = () => {
+      const active = isActive();
+      // SVG-native (<animateMotion>) loops are not reachable from CSS or GSAP.
+      el.querySelectorAll('svg').forEach((svg) => {
+        if (active) svg.unpauseAnimations?.();
+        else svg.pauseAnimations?.();
+      });
+      gsap.globalTimeline.getChildren(true, true, false).forEach((tween) => {
+        if (tween.repeat() !== -1) return;
+        const inside = tween.targets().some((target) => target instanceof Element && el.contains(target));
+        if (inside) tween.paused(!active);
+      });
+    };
+
+    const apply = () => {
+      const active = isActive();
+      // With reduced motion the CSS loops are already switched off, so the
+      // block is left in its resting state rather than frozen on a first frame.
+      el.dataset.offscreen = active || reduced ? 'false' : 'true';
+      syncLoops();
+      if (active !== lastActive) {
+        lastActive = active;
+        notifyVisibility(active);
+      }
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        el.dataset.offscreen = entry.isIntersecting ? 'false' : 'true';
-        notifyVisibility(entry.isIntersecting);
+        inView = entry.isIntersecting;
+        window.clearTimeout(windowTimer);
+        windowOpen = inView;
+        if (inView) {
+          windowTimer = window.setTimeout(() => {
+            windowOpen = false;
+            apply();
+          }, MOTION_WINDOW_MS);
+        }
+        apply();
       },
-      { rootMargin: '200px 0px' }
+      { rootMargin: '0px 0px -15% 0px' }
     );
 
+    const enter = () => { hovered = true; apply(); };
+    const leave = () => { hovered = false; apply(); };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    el.addEventListener('pointerenter', enter);
+    el.addEventListener('pointerleave', leave);
+    // Pulses are created a moment after a block's entrance, so keep checking.
+    const poll = window.setInterval(syncLoops, 500);
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('pointerenter', enter);
+      el.removeEventListener('pointerleave', leave);
+      window.clearTimeout(windowTimer);
+      window.clearInterval(poll);
+    };
   }, [ref]);
 }
 
@@ -740,8 +804,11 @@ const VisualDT = () => {
   const [activeIdx, setActiveIdx] = useState(0);
 
   // Cycle clockwise through the 5 phases every 1.8 seconds
+  const rootRef = useRef(null);
   useEffect(() => {
     const timer = setInterval(() => {
+      const block = rootRef.current?.closest('.svc-section');
+      if (!block || block.dataset.offscreen === 'true' || prefersReducedMotion()) return;
       setActiveIdx((prev) => (prev + 1) % 5);
     }, 1800);
     return () => clearInterval(timer);
@@ -826,6 +893,7 @@ const VisualDT = () => {
 
   return (
     <svg
+      ref={rootRef}
       viewBox="0 0 360 280"
       xmlns="http://www.w3.org/2000/svg"
       style={{ width: '100%', height: '100%', display: 'block', background: 'transparent' }}
@@ -1701,6 +1769,7 @@ export default function Capabilities() {
               : 'linear-gradient(to right,#2563EB,rgba(37,99,235,0.06))',
           }}
         />
+        <PipelineLoop className="reveal mt-10" />
       </div>
 
       {capabilities.map((s) => {
@@ -1774,7 +1843,7 @@ export default function Capabilities() {
         .svc-section[data-offscreen="true"] .bd-anim,
         .svc-section[data-offscreen="true"] .dt-anim,
         .svc-section[data-offscreen="true"] .pm-anim {
-          animation-play-state: paused;
+          animation-play-state: paused !important;
         }
       `}</style>
     </section>
