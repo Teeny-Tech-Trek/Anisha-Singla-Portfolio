@@ -38,13 +38,18 @@ export default function Footer() {
       }}
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <span
+        <a
+          href="/"
+          aria-label={`${facts.name}, home`}
           className="font-title text-xl tracking-[.3em] cursor-pointer"
           style={{ fontFamily: "'Bebas Neue',sans-serif", color: isDark ? '#FFFFFF' : '#111827' }}
-          onClick={() => go(links[0])}
+          onClick={(e) => {
+            e.preventDefault();
+            go(links[0]);
+          }}
         >
           ANISHA.
-        </span>
+        </a>
 
         <div className="flex flex-wrap justify-center gap-6">
           {links.map((l) => (

@@ -101,16 +101,21 @@ export default function Navbar() {
         />
         <div data-scroll-bar className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between px-5 py-5 sm:px-8 md:px-14">
           {/* Logo */}
-          <span
+          <a
+            href="/"
+            aria-label={`${facts.name}, home`}
             className="max-w-[70vw] shrink min-w-0 cursor-pointer whitespace-nowrap font-title text-2xl tracking-[.25em] sm:text-3xl sm:tracking-[.3em] font-extrabold transition-colors duration-200"
             style={{
               color: logoColor,
               textShadow: isLightScrolled ? 'none' : '0 2px 12px rgba(0,0,0,0.4)',
             }}
-            onClick={() => navigateToSection('home')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToSection('home');
+            }}
           >
             ANISHA.
-          </span>
+          </a>
 
           {/* Desktop links */}
           <ul className="hidden lg:flex items-center gap-6">

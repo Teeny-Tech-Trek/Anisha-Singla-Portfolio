@@ -62,7 +62,7 @@ const StudyRow = memo(function StudyRow({ study, href, onClick, isDark }) {
           <span
             className="font-body text-xs tracking-[.2em] font-semibold"
             style={{
-              color: hovered ? accent : isDark ? 'rgba(255,255,255,0.45)' : '#6B7280',
+              color: hovered ? accent : isDark ? 'rgba(255,255,255,0.68)' : '#6B7280',
               transition: 'color .3s',
             }}
           >
@@ -92,7 +92,7 @@ const StudyRow = memo(function StudyRow({ study, href, onClick, isDark }) {
                 letterSpacing: '.04em',
                 color: hovered
                   ? isDark ? 'rgba(255,255,255,0.65)' : 'rgba(37,99,235,0.6)'
-                  : isDark ? 'rgba(255,255,255,0.35)' : '#9CA3AF',
+                  : isDark ? 'rgba(255,255,255,0.35)' : '#6B7280',
                 transition: 'color .3s',
               }}
             >
@@ -175,7 +175,7 @@ const StudyRow = memo(function StudyRow({ study, href, onClick, isDark }) {
             style={{
               color: hovered
                 ? isDark ? 'rgba(255,255,255,0.6)' : '#6B7280'
-                : isDark ? 'rgba(255,255,255,0.4)' : '#9CA3AF',
+                : isDark ? 'rgba(255,255,255,0.4)' : '#6B7280',
               transition: 'color .3s',
             }}
           >
@@ -188,7 +188,7 @@ const StudyRow = memo(function StudyRow({ study, href, onClick, isDark }) {
           <span
             className="acs-arrow inline-block"
             style={{
-              color: hovered ? accent : isDark ? 'rgba(255,255,255,0.45)' : '#9CA3AF',
+              color: hovered ? accent : isDark ? 'rgba(255,255,255,0.68)' : '#6B7280',
               transition: 'color .3s',
             }}
           >

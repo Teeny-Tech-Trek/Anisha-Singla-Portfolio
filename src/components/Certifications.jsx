@@ -567,7 +567,7 @@ const PdfCard = memo(function PdfCard({ item, index, color, onSelect, totalItems
             </svg>
           </>
         ) : (
-          <span style={{ fontSize: 7.5, color: '#94A3B8', letterSpacing: '0.12em' }}>COMING SOON</span>
+          null
         )}
       </div>
     </button>

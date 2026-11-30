@@ -251,7 +251,7 @@ export default function AboutDetail() {
                     label={stat.label}
                     valueClassName="font-title text-white block"
                     valueStyle={{ fontFamily: TITLE_FONT, fontSize: '2rem', lineHeight: 1 }}
-                    labelClassName="font-body text-[.65rem] tracking-[.15em] uppercase text-white/45 mt-1.5"
+                    labelClassName="font-body text-[.65rem] tracking-[.15em] uppercase text-white/70 mt-1.5"
                   />
                 ))}
               </div>

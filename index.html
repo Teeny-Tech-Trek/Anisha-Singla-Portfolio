@@ -8,9 +8,8 @@
          bundled into the built CSS — see src/index.css. No external font
          origin/preconnect needed anymore. -->
 
-  <!-- Hero background video is fetched from this origin as soon as Hero.jsx
-         mounts (autoplay). Warming the connection now means the TCP/TLS
-         handshake overlaps with app JS parsing instead of starting after. -->
+  <!-- Certificates, case-study PDFs and the About clip are served from this
+         origin. Warming the connection saves a handshake when they are needed. -->
   <link rel="preconnect" href="https://arbgtqtruugewk5g.public.blob.vercel-storage.com" crossorigin />
 
   <!-- Primary. These are static defaults; keep them in sync with
@@ -46,8 +45,8 @@
 
   <!-- Viewport and icons -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="/og-image.png?v=2" />
-  <link rel="shortcut icon" href="/og-image.png?v=2" />
+  <link rel="icon" type="image/png" href="/icon-192.png?v=2" />
+  <link rel="shortcut icon" href="/icon-192.png?v=2" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <link rel="manifest" href="/manifest.json" />

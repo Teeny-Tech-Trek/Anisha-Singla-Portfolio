@@ -36,14 +36,14 @@ const PRESET_INSTANT_RESPONSES = {
 
   "Experience": `${facts.headline} with ${getStat("Engagements").value} engagements for ${getStat("Clients").value} clients across six industries at Teeny Tech Trek. Currently an ${CURRENT_ROLE.title} at ${CURRENT_ROLE.org} in Toronto, and previously Project Manager at Appu International leading process automations and export operations. [Read More](#experience)`,
 
-  "Download Resume": `Anisha's resume is available upon request. Feel free to request it via email at ${facts.email}!`,
+  "Download Resume": `Anisha's resume is ready to download. [Download Resume](#download_resume)`,
 
   "Contact": `You can reach me directly via email at ${facts.email} or connect with me on LinkedIn at ${LINKEDIN_DISPLAY}. ${facts.availability}.`,
 
   "🎬 Know Me in 64s": {
     type: "video",
     url: "https://arbgtqtruugewk5g.public.blob.vercel-storage.com/AboutUsVideo/AboutMe.mp4",
-    caption: "A quick 64-second intro — who I am and what I build. 🎥",
+    caption: "A quick 64-second intro. 🎥",
   },
 };
 

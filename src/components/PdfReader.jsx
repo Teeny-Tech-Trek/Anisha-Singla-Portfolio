@@ -341,7 +341,7 @@ function NoPdfOverlay({ study, onClose }) {
           fontFamily: "'Bebas Neue', sans-serif", fontSize: '2rem',
           letterSpacing: '.1em', color: 'rgba(255,255,255,0.35)', margin: 0,
         }}>
-          Coming Soon
+          No PDF
         </p>
         <p style={{ fontFamily: 'sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.46)', margin: 0 }}>
           This PDF has not been attached yet.

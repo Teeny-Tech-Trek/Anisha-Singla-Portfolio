@@ -23,7 +23,7 @@ function caseStudyJsonLd(study) {
 function buildCaseStudyMeta(study) {
   return buildMeta({
     path: `/case-studies/${study.slug}`,
-    title: `${study.detail.headline} - Case Study | Anisha Singla`,
+    title: `${study.detail.headline} - Case Study | ${PERSON_NAME}`,
     description: study.description,
     ...(study.draft ? { robots: 'noindex, follow' } : {}),
     jsonLd: [

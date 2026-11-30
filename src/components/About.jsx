@@ -1,6 +1,7 @@
 import { useFadeUp, useStaggerLeft, useStaggerRight } from '../hooks/useGsap';
 import { facts } from '../data/facts';
 import Stat from './Stat';
+import AvatarClip from './AvatarClip';
 import { navigateTo, ROUTES } from '../routes';
 import { useTheme } from '../context/ThemeContext';
 
@@ -73,8 +74,9 @@ export default function About() {
             </a>
           </div>
 
-          {/* Right stat cards */}
+          {/* Right: avatar clip, then stat cards */}
           <div ref={rightRef} className="flex flex-col gap-5">
+            <AvatarClip className="stagger-r" />
             {stats.map(s => (
               <Stat
                 key={s.label}

@@ -12,6 +12,8 @@
 // endpoint is feature-flagged off server-side).
 // ============================================================================
 
+import { CHATBOT_NO_ANSWER } from "../chatbotKnowledge.js";
+
 const rawBase = (
   import.meta.env.VITE_API_BASE_URL || "https://api.nettwin.techtrekkers.ai"
 ).replace(/\/$/, "");
@@ -20,7 +22,8 @@ const CHAT_URL = `${API_BASE_URL}/api/chat`;
 const STREAM_CHAT_URL = `${API_BASE_URL}/api/chat/stream`;
 const REQUEST_TIMEOUT_MS = 30_000;
 const VISITOR_EMAIL = "anonymous@visitor.internal";
-const FALLBACK_ERROR_MESSAGE = "Sorry, something went wrong. Please try again.";
+// Shown when the assistant cannot answer (service error or no reply).
+const FALLBACK_ERROR_MESSAGE = `Sorry, something went wrong. ${CHATBOT_NO_ANSWER}`;
 
 // ============= LOGGING =============
 const LOG_PREFIX = "[CHATBOT-API]";

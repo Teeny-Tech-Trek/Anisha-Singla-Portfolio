@@ -423,7 +423,7 @@ body::after {
   #capabilities h3 {
     color: #111827 !important;
   }
-  #capabilities p:not(.section-label) {
+  #capabilities p:not(.section-label):not([data-dark-context] *) {
     color: #374151 !important;
   }
   #capabilities .svc-section {
@@ -494,7 +494,7 @@ body::after {
   #projects h3 {
     color: #111827 !important;
   }
-  #projects p:not(.section-label):not(.role-line):not(.outcome-line) {
+  #projects p:not(.section-label):not(.role-line):not(.outcome-line):not([data-dark-context] *) {
     color: #4B5563 !important;
   }
   #projects .proj-card > div,
@@ -526,7 +526,7 @@ body::after {
   #about {
     background: #FAF8F5 !important;
   }
-  #about p:not(.section-label) {
+  #about p:not(.section-label):not([data-dark-context] *) {
     color: #374151 !important;
   }
   #about .card {
@@ -719,16 +719,16 @@ body::after {
   }
 
   /* 13. Global fallbacks for text & highlights */
-  p[style*="rgba(255,255,255"],
-  p[style*="rgba(255, 255, 255"],
-  span[style*="rgba(255,255,255"],
-  span[style*="rgba(255, 255, 255"],
-  div[style*="rgba(255,255,255"],
-  div[style*="rgba(255, 255, 255"],
-  li[style*="rgba(255,255,255"],
-  li[style*="rgba(255, 255, 255"],
-  small[style*="rgba(255,255,255"],
-  small[style*="rgba(255, 255, 255"] {
+  p[style*="rgba(255,255,255"]:not([data-dark-context] *):not(.hero-shell *),
+  p[style*="rgba(255, 255, 255"]:not([data-dark-context] *):not(.hero-shell *),
+  span[style*="rgba(255,255,255"]:not([data-dark-context] *):not(.hero-shell *),
+  span[style*="rgba(255, 255, 255"]:not([data-dark-context] *):not(.hero-shell *),
+  div[style*="rgba(255,255,255"]:not([data-dark-context] *):not(.hero-shell *),
+  div[style*="rgba(255, 255, 255"]:not([data-dark-context] *):not(.hero-shell *),
+  li[style*="rgba(255,255,255"]:not([data-dark-context] *):not(.hero-shell *),
+  li[style*="rgba(255, 255, 255"]:not([data-dark-context] *):not(.hero-shell *),
+  small[style*="rgba(255,255,255"]:not([data-dark-context] *):not(.hero-shell *),
+  small[style*="rgba(255, 255, 255"]:not([data-dark-context] *):not(.hero-shell *) {
     color: #374151 !important;
   }
 

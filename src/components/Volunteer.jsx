@@ -55,7 +55,7 @@ function Item({ item }) {
       <p style={{ color: isDark ? '#FFFFFF' : '#1D4ED8', fontSize: 12, marginTop: 3, fontWeight: isDark ? 400 : 600 }}>
         {item.org}
       </p>
-      <p style={{ fontFamily: MONO, color: isDark ? '#7c7c7c' : '#6B7280', fontSize: 11, marginTop: 6 }}>
+      <p style={{ fontFamily: MONO, color: isDark ? 'rgba(255,255,255,0.72)' : '#6B7280', fontSize: 11, marginTop: 6 }}>
         {item.date} · {item.location}
       </p>
     </div>

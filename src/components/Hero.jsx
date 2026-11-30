@@ -25,7 +25,7 @@ const CSS = `
     content: '';
     position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(60% 55% at 78% 45%, rgba(59,130,246,0.20) 0%, transparent 70%),
+      radial-gradient(60% 55% at 78% 45%, rgba(37,99,235,0.24) 0%, transparent 70%),
       radial-gradient(45% 40% at 8% 90%, rgba(255,255,255,0.05) 0%, transparent 70%);
   }
   .hero-inner {

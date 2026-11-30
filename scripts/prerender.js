@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO } from '../src/seo/seoConfig.js';
 import { getAllCaseStudySeo } from '../src/seo/caseStudySeo.js';
+import { facts } from '../src/data/facts.js';
+import { experiences } from '../src/data/experienceData.js';
+import { caseStudies } from '../src/data/caseStudiesData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -53,6 +56,95 @@ function injectRouteSeo(baseHtml, meta) {
   return html;
 }
 
+const ROOT_EMPTY = '<div id="root"></div>';
+
+// ── Static body ──────────────────────────────────────────────────
+// The real page is rendered by React. This is what sits inside #root before the
+// script runs: the same facts, as plain HTML, so a crawler, a link preview or a
+// visitor without JavaScript sees the headline, the four real numbers and the
+// experience timeline (never an empty page, never a zero). React replaces it
+// as soon as it mounts.
+const STATIC_STYLE = `<style>
+  .static-page{min-height:100vh;background:#072450;color:#fff;font-family:'DM Sans',system-ui,sans-serif;line-height:1.6}
+  .static-page main{max-width:60rem;margin:0 auto;padding:6.5rem 1.5rem 4rem}
+  .static-page h1{font-family:'Bebas Neue','DM Sans',sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;letter-spacing:.02em;margin:.8rem 0 0}
+  .static-page h2{font-family:'Bebas Neue','DM Sans',sans-serif;font-weight:400;font-size:2.2rem;letter-spacing:.04em;margin:3.5rem 0 1rem}
+  .static-page h3{font-size:1.1rem;margin:1.6rem 0 .1rem}
+  .static-page a{color:#fff}
+  .static-page .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0}
+  .static-page .lede{font-size:1.1rem;max-width:38rem;margin:1.2rem 0 0}
+  .static-page .stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;list-style:none;padding:1.3rem 0 0;margin:1.6rem 0 0;border-top:1px solid rgba(255,255,255,.28)}
+  .static-page .stats strong{display:block;font-family:'Bebas Neue','DM Sans',sans-serif;font-weight:400;font-size:2.6rem;line-height:1}
+  .static-page .meta{color:rgba(255,255,255,.82);font-size:.92rem;margin:0}
+  .static-page li{margin:.35rem 0}
+</style>`;
+
+function staticContact() {
+  return `<p><a href="mailto:${escapeHtml(facts.email)}">${escapeHtml(facts.email)}</a> · <a href="${escapeHtml(facts.linkedin)}">LinkedIn</a> · <a href="${escapeHtml(facts.github)}">GitHub</a> · <a href="${escapeHtml(facts.resumeFile)}">Resume</a></p>`;
+}
+
+function staticHome() {
+  const stats = facts.stats
+    .map((s) => `<li><strong>${escapeHtml(s.value)}</strong> ${escapeHtml(s.label)}</li>`)
+    .join('');
+  const timeline = experiences
+    .map(
+      (exp) =>
+        `<h3>${escapeHtml(exp.role)}</h3><p class="meta">${escapeHtml(exp.company)} · ${escapeHtml(exp.period)} · ${escapeHtml(exp.location)}</p><ul>${exp.bullets
+          .map((b) => `<li>${escapeHtml(b)}</li>`)
+          .join('')}</ul>`
+    )
+    .join('');
+
+  return `<p class="eyebrow">${escapeHtml(facts.headline)} · Toronto</p>
+      <h1>${escapeHtml(facts.valueLine)}</h1>
+      <p class="lede">${escapeHtml(facts.heroParagraph)}</p>
+      <ul class="stats">${stats}</ul>
+      <p class="meta" style="margin-top:1.4rem">${escapeHtml(facts.availability)} · ${escapeHtml(facts.workAuth)}</p>
+      <h2>Experience</h2>
+      ${timeline}
+      <h2>Contact</h2>
+      ${staticContact()}`;
+}
+
+function staticCaseStudy(study) {
+  const sections = (study.detail.sections || [])
+    .map((section) => {
+      const text = (section.blocks || [])
+        .filter((block) => block.type === 'text' && block.text)
+        .map((block) => `<p>${escapeHtml(block.text)}</p>`)
+        .join('');
+      return `<h2>${escapeHtml(section.heading)}</h2>${text}`;
+    })
+    .join('');
+  return `<p class="eyebrow">Case study · ${escapeHtml(facts.name)}</p>
+      <h1>${escapeHtml(study.detail.headline)}</h1>
+      <p class="lede">${escapeHtml(study.detail.summary || study.description)}</p>
+      ${sections}`;
+}
+
+function staticBody(meta) {
+  const study = caseStudies.find((s) => meta.path === `/case-studies/${s.slug}`);
+  let inner;
+  if (meta.path === '/') {
+    inner = staticHome();
+  } else if (study) {
+    inner = staticCaseStudy(study);
+  } else {
+    // One heading per page: the part of the page title before the first " | ".
+    const heading = meta.title.split(' | ')[0];
+    inner = `<p class="eyebrow">${escapeHtml(facts.name)} · ${escapeHtml(facts.headline)}</p>
+      <h1>${escapeHtml(heading)}</h1>
+      <p class="lede">${escapeHtml(meta.description)}</p>
+      ${staticContact()}`;
+  }
+  const home = meta.path === '/' ? '' : `<p><a href="/">${escapeHtml(facts.name)}, home</a></p>`;
+  return `${STATIC_STYLE}<div class="static-page"><main>
+      ${inner}
+      ${home}
+    </main></div>`;
+}
+
 async function prerender() {
   console.log('🚀 Generating static HTML route files for production deploy...');
 
@@ -62,7 +154,9 @@ async function prerender() {
     const routes = [SEO.home, SEO.notFound, SEO.about, SEO.projects, SEO.caseStudies, ...getAllCaseStudySeo()];
 
     for (const meta of routes) {
-      const html = injectRouteSeo(baseHtml, meta);
+      const withSeo = injectRouteSeo(baseHtml, meta);
+      if (!withSeo.includes(ROOT_EMPTY)) throw new Error('index.html has no empty #root to fill');
+      const html = withSeo.replace(ROOT_EMPTY, `<div id="root">${staticBody(meta)}</div>`);
 
       let targetFile;
       if (meta.path === '/') {
